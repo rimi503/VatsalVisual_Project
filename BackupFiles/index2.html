@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VATSAL — Multimedia & Technology Company</title>
+    <style>
+      /* === THEME VARIABLES === */
+      :root {
+        --foreground: 0 0% 98%;
+        --card: 260 50% 12%;
+        --card-foreground: 0 0% 98%;
+        --accent: 320 80% 55%;
+        --muted-foreground: 240 10% 75%; /* Thoda brighter kiya taaki dark bg pe dikhe */
+        --border: 260 30% 25%;
+        --input: 260 30% 25%;
+        --radius: 0.75rem;
+        --gradient-accent: linear-graient(135deg, #ff00cc, #333399);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        color: hsl(var(--foreground));
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+
+        /* --- COSMIC GALAXY BACKGROUND START --- */
+        background-color: #05020a; /* Deepest Dark Purple Base */
+
+        background-image: 
+    /* 1. Stars (Chhote safed daane) */ radial-gradient(
+            white,
+            rgba(255, 255, 255, 0.2) 2px,
+            transparent 3px
+          ),
+          radial-gradient(white, rgba(255, 255, 255, 0.15) 1px, transparent 2px),
+          /* 2. Top Right: Magenta/Pink Glow (Jaisa reference mein UTV ke paas hai) */
+            radial-gradient(
+              circle at 90% 10%,
+              rgba(200, 0, 100, 0.25) 0%,
+              transparent 45%
+            ),
+          /* 3. Center Left: Cyan/Teal Glow (Jaisa reference mein Reliance ke paas hai) */
+            radial-gradient(
+              circle at 5% 40%,
+              rgba(0, 200, 180, 0.2) 0%,
+              transparent 50%
+            ),
+          /* 4. Bottom Center: Deep Blue/Purple Glow */
+            radial-gradient(
+              circle at 50% 80%,
+              rgba(60, 20, 180, 0.3) 0%,
+              transparent 60%
+            );
+
+        background-size: 550px 550px, 350px 350px, 100% 100%, 100% 100%,
+          100% 100%;
+        background-position: 0 0, 40px 60px, 0 0, 0 0, 0 0;
+        background-attachment: fixed; /* Zaroori hai: Taaki scroll pe background hile nahi */
+        background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+        /* --- COSMIC GALAXY BACKGROUND END --- */
+      }
+
+      section.page,
+      #clients.page,
+      #contact.page,
+      #work.page {
+        background: transparent !important;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 120;
+        /* Glassy Dark Background */
+        background:transparent; /* Background se match karta hua transparent color */
+        /* backdrop-filter: blur(15px); Strong blur */
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* border-bottom: 1px solid rgba(255, 255, 255, 0.05); */
+        transition: transform 0.4s ease-out, background 0.3s;
+      }
+
+      .navbar.navbar-hidden {
+        transform: translateY(-100%);
+      }
+
+      .navbar.scrolled {
+        background: hsla(220, 60%, 8%, 0.85);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      }
+      .brand {
+        color: hsl(var(--foreground));
+        font-weight: 700;
+        font-size: 1.5rem;
+        text-decoration: none;
+        z-index: 130;
+      }
+      .brand-logo {
+        height: 40px;
+        width: auto;
+      }
+      .text-gradient {
+        background: linear-gradient(90deg, #0077ff, #00ff88, #ff0055);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: gradient-shift 3s ease infinite;
+        background-size: 200% 200%;
+      }
+      @keyframes gradient-shift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        list-style: none;
+        align-items: center;
+      }
+      .nav-links a {
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 99px;
+        font-size: 0.9rem;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--gradient-accent);
+        transform: translateX(-50%);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 80%;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: hsl(var(--accent));
+      }
+      .nav-links a.nav-contact-btn {
+        background: var(--gradient-accent);
+        color: hsl(var(--accent-foreground));
+        font-weight: 700;
+        padding: 8px 20px;
+        box-shadow: 0 4px 15px hsla(280, 80%, 60%, 0.3);
+      }
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 130;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .page1-globe {
+        position: absolute;
+        top: 0; /* Top se start karo */
+        left: 0;
+        width: 100%;
+        height: 100vh; /* Full screen height */
+        object-fit: cover;
+        z-index: -1; /* Content ke peeche */
+        opacity: 0.6; /* Thoda dim taaki text dikhe */
+
+        /* YEH HAI BLENDING MAGIC */
+        /* Image neeche jaate jaate gayab ho jayegi aur background dikhne lagega */
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 1) 30%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 1) 40%,
+          rgba(0, 0, 0, 0) 100%
+        );
+
+        pointer-events: none;
+      }
+      .name-image {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 48vw;
+        width: min(500px, 40vw);
+        pointer-events: none;
+        user-select: none;
+        z-index: 50;
+        filter: brightness(0) invert(1)
+          drop-shadow(0 0 40px rgba(255, 255, 255, 0.3));
+        opacity: 0.95;
+      }
+
+      .model {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 60;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        pointer-events: none;
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) translateY(0);
+        }
+        50% {
+          transform: translate(-50%, -50%) translateY(-10px);
+        }
+      }
+
+      .hero-subtitle {
+        position: absolute;
+        top: 68%;
+        left: 33%;
+        transform: translate(-50%, -50%);
+        color: hsl(var(--foreground));
+        font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        z-index: 20;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .scroll-down-btn {
+        position: absolute;
+        bottom: 3vh;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.6;
+        transition: all 0.3s ease;
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+      }
+      .scroll-down-btn:hover {
+        opacity: 1;
+      }
+
+      /* PAGE SECTIONS */
+      section.page {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+        position: relative;
+        scroll-margin-top: 100px;
+      }
+      .reveal {
+        transform: translateY(30px);
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .reveal.in-view {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* === ABOUT (center-image layout) === */
+      .about-container {
+        display: grid;
+        grid-template-columns: 1fr minmax(360px, 520px) 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        width: min(1400px, 94%);
+        margin: 0 auto;
+        color: hsl(var(--foreground));
+      }
+      .about-title-wrapper {
+        /* background-color: red; */
+        width: fit-content;
+      }
+      .about-text-left {
+        padding-right: 1rem;
+        text-align: left; /* Left align force kiya */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; /* Items ko left side chipkao */
+        justify-content: center;
+      }
+
+      .about-title {
+        font-size: clamp(3.5rem, 5vw, 5.5rem); /* Bada font size */
+        font-weight: 900;
+        line-height: 1.1; /* Lines ke beech kam gap */
+        margin-bottom: 1.5rem;
+        text-transform: none; /* Capitalization normal rakha */
+        text-align: left; /* Left alignment */
+
+        /* Gradient Text Logic */
+        color: #d946ef; /* Fallback color (Pink) agar gradient na chale */
+        background-image: linear-gradient(
+          135deg,
+          #d946ef 0%,
+          #8b5cf6 100%
+        ); /* Pink to Purple */
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        display: inline-block; /* Block banaya taaki dikhe */
+      }
+      /* Intro Text styling */
+      .intro {
+        margin-bottom: 1.25rem;
+        line-height: 1.6;
+        color: hsl(var(--foreground));
+        max-width: 45ch; /* Text ki width control ki */
+        opacity: 0.9;
+        text-align: left; /* Left align */
+        font-size: 1.05rem;
+      }
+
+      /* Responsive Mobile Fix */
+      @media (max-width: 1024px) {
+        .about-text-left {
+          align-items: center; /* Mobile pe center */
+          text-align: center;
+          padding-right: 0;
+        }
+        .about-title {
+          text-align: center;
+          font-size: 3rem; /* Mobile pe thoda chhota */
+        }
+        .intro {
+          text-align: center;
+        }
+      }
+      .motto-card {
+        margin-top: 1.5rem;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 0, 150, 0.04),
+          rgba(0, 0, 0, 0.12)
+        );
+        border: 1px solid hsla(320, 80%, 55%, 0.18);
+        padding: 1.5rem 1.5rem;
+        border-radius: 14px;
+        max-width: 900px;
+      }
+      .motto-card {
+        margin-top: 1.5rem;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 0, 150, 0.04),
+          rgba(0, 0, 0, 0.12)
+        );
+        border: 1px solid hsla(320, 80%, 55%, 0.18);
+        padding: 1.8rem 1.8rem; /* Increased padding */
+        border-radius: 14px;
+        max-width: 900px;
+      }
+      .motto-card strong {
+        font-size: 1.5rem;
+      }
+
+      .motto-quote {
+        margin-top: 0.6rem;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: hsl(var(--accent));
+      }
+
+      .about-character {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+      }
+      .center-character {
+        height: 70vh;
+        max-height: 820px;
+        margin-left: 10vw;
+        width: auto;
+        object-fit: contain;
+        object-position: center bottom;
+        /* box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); */
+        border-radius: 2px;
+        transition: transform 0.35s ease;
+      }
+      .center-character:hover {
+        transform: translateY(-6px) scale(1.02);
+      }
+
+      .about-text-right {
+        padding-left: 1rem;
+        text-align: left;
+      }
+      .about-pre-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 1.5rem;
+      }
+      .pre-heading {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 1.6rem;
+        opacity: 0.95;
+      }
+      .services-list-heading {
+        font-size: 1.6rem;
+        font-weight: 900;
+        line-height: 1.05;
+        margin-bottom: 1.25rem;
+      }
+      .post-heading {
+        font-size: 1rem;
+        opacity: 0.85;
+        line-height: 1.8;
+      }
+
+      /* === WORK SECTION — FIXED: controlled card sizes & sensible spacers === */
+      section#work {
+        height: 100vh;
+        padding: 0;
+        overflow: hidden;
+        position: relative;
+        background: var(--gradient-hero);
+      }
+
+      .work-title-overlay {
+        position: absolute;
+        top: 2rem;
+        left: 3rem;
+        z-index: 100;
+      }
+
+      .work-title-overlay h2 {
+        font-size: clamp(3rem, 6vw, 5rem);
+        font-weight: 900;
+        color: hsl(var(--foreground));
+        margin-bottom: 0.5rem;
+      }
+      .work-title-overlay p {
+        font-size: 1.125rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      /* Horizontal track: keep it constrained */
+      .work-horizontal-track {
+        position: absolute;
+        top: 5%;
+        left: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 2rem; /* slightly smaller gap */
+        padding: 0 6vw; /* use viewport padding rather than huge fixed pixels */
+        width: max-content;
+        will-change: transform;
+        align-items: center;
+      }
+
+      /* Spacers — smaller so cards don't get stretched */
+      .work-spacer {
+        width: 35vw; /* Pehle 10vw tha, ab bada hai */
+        flex-shrink: 0;
+        min-width: 80px;
+      }
+      .work-spacer:first-child {
+        width: 6vw; /* Pehle wala chhota hi hai */
+        min-width: 60px;
+      }
+      /* Controlled film card size — responsive with caps */
+      .film-card {
+        position: relative;
+        width: min(340px, 34vw); /* Pehle 380px/36vw tha */
+        height: min(480px, 68vh); /* Pehle 520px/72vh tha */
+        flex-shrink: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: scale(0.9);
+        opacity: 0.5;
+        border: 2px solid transparent;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.18),
+          rgba(0, 0, 0, 0.05)
+        );
+      }
+
+      .film-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block;
+      }
+
+      .film-card:hover {
+        transform: scale(1.02) translateY(-8px) !important;
+        opacity: 1 !important;
+        z-index: 20;
+        border-color: hsl(var(--accent));
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45),
+          0 0 40px hsla(280, 80%, 60%, 0.22);
+      }
+
+      .film-card:hover img {
+        transform: scale(1.06);
+      }
+      .film-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          hsl(var(--background)) 0%,
+          transparent 100%
+        );
+        opacity: 0.6;
+        transition: opacity 0.35s;
+      }
+      .film-card:hover .film-card-overlay {
+        opacity: 0.92;
+      }
+
+      .film-card-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.25rem;
+        transform: translateY(18px);
+        opacity: 0;
+        transition: all 0.35s;
+        z-index: 5;
+      }
+      .film-card:hover .film-card-info {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .film-card-info h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: hsl(var(--foreground));
+        margin-bottom: 0.5rem;
+      }
+      .film-card-info-meta {
+        display: flex;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.8rem;
+      }
+      .film-card-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.2rem;
+      }
+      .film-card-buttons button {
+        padding: 0.5rem 1rem;
+        border-radius: 50px; /* Capsule/Pill Shape */
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      /* 1. PLAY BUTTON (Solid White/Glow) */
+      .film-card-buttons .btn-primary {
+        background: #ffffff;
+        color: #000000;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); /* White Glow */
+      }
+
+      /* Play Button Hover */
+      .film-card-buttons .btn-primary:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); /* Stronger Glow */
+        background: #fff;
+      }
+
+      /* Adding a Play Icon using CSS (Optional) */
+      .film-card-buttons .btn-primary::before {
+        content: "▶";
+        font-size: 0.7rem;
+        margin-top: 1px;
+      }
+      /* 2. MORE INFO BUTTON (Glassy/Transparent) */
+      .film-card-buttons .btn-secondary {
+        background: rgba(255, 255, 255, 0.1); /* Glassy Background */
+        backdrop-filter: blur(5px);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.3); /* Thin border */
+      }
+
+      /* More Info Hover */
+      .film-card-buttons .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.25); /* Thoda bright hoga */
+        border-color: #ffffff;
+        transform: translateY(-3px);
+      }
+
+      /* CLIENTS section / rest */
+      #clients.page {
+        /* Wahi same connected background */
+        background: var(
+          --main-gradient
+        ); /* Ya jo bhi aapne body pe set kiya hai */
+        min-height: auto; /* Height content ke hisaab se */
+        padding: 8rem 0; /* Upar neeche breathing space */
+      }
+
+      .clients-wrapper {
+        width: min(1200px, 90%);
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .clients-title {
+        font-size: 2.5rem; /* Bada Title */
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        /* Gradient Text */
+        background: linear-gradient(to right, #ffffff, #a5b4fc);
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 5rem; /* Title aur Logos ke beech gap */
+      }
+
+      /* --- 1. GLASS CARD (The Fix for "Floating") --- */
+      .testimonial-glass-card {
+        background: rgba(255, 255, 255, 0.03); /* Very transparent */
+        backdrop-filter: blur(20px); /* Strong Blur */
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08); /* Thin border */
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+          inset 0 0 20px rgba(255, 255, 255, 0.02); /* Inner glow */
+        border-radius: 24px;
+        padding: 4rem 2rem;
+        width: min(900px, 92%);
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Add a shiny line animation on the card */
+      .testimonial-glass-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+        animation: shine 6s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -100%;
+        }
+        20% {
+          left: 100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      .testimonial-slider-container {
+        position: relative;
+        max-width: 700px;
+        margin: 0 auto;
+        min-height: 280px; /* Fixed height to prevent jumping */
+      }
+
+      .testimonial-slide {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .testimonial-slide.active {
+        display: flex;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      /* Typewriter Text Style */
+      .quote-text-area {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 600;
+        line-height: 1.4;
+        color: hsl(var(--foreground));
+        min-height: 3em; /* Reserve space */
+      }
+      /* Cursor blinking effect */
+      .quote-text-area::after {
+        content: "|";
+        animation: blink 1s infinite;
+        color: hsl(var(--accent));
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-align: left;
+        margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px 20px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .testimonial-author-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .testimonial-author-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 2px;
+      }
+      .testimonial-author-company {
+        font-size: 0.8rem;
+        color: hsl(var(--muted-foreground));
+      }
+      /* Arrows */
+      .slider-arrow {
+        position: absolute;
+        top: 40%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: grid;
+        place-items: center;
+      }
+      .slider-arrow:hover {
+        background: hsl(var(--accent));
+        border-color: hsl(var(--accent));
+        box-shadow: 0 0 15px hsla(320, 80%, 55%, 0.5);
+      }
+      .slider-arrow.prev {
+        left: -60px;
+      }
+      .slider-arrow.next {
+        right: -60px;
+      }
+      @media (max-width: 768px) {
+        .slider-arrow.prev {
+          left: -10px;
+          top: 50%;
+        }
+        .slider-arrow.next {
+          right: -10px;
+          top: 50%;
+        }
+      }
+
+      /* THE 4-COLUMN GRID */
+      .client-logo-grid {
+        display: grid;
+        /* Desktop: 4 columns, Tablet: 3, Mobile: 2 */
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4rem 2rem; /* Row Gap: 4rem, Col Gap: 2rem */
+        align-items: center;
+        justify-items: center;
+      }
+
+      .logo-item {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .logo-item img {
+        max-width: 140px;
+        height: auto;
+        object-fit: contain;
+        transition: all 0.4s ease;
+        cursor: pointer;
+      }
+
+      @media (max-width: 1024px) {
+        .client-logo-grid {
+          grid-template-columns: repeat(3, 1fr); /* Tablet pe 3 */
+        }
+      }
+
+      @media (max-width: 768px) {
+        .client-logo-grid {
+          grid-template-columns: repeat(2, 1fr); /* Mobile pe 2 */
+          gap: 3rem 1rem;
+        }
+        .clients-title {
+          font-size: 2rem;
+          margin-bottom: 3rem;
+        }
+        .logo-item img {
+          max-width: 120px;
+        }
+      }
+
+      /* Hover Effect: Glow & Scale */
+      .logo-item img:hover {
+        opacity: 1;
+        transform: scale(1.15); /* Thoda bada hoga */
+      }
+      /* === NEW CONTACT SECTION === */
+      #contact.page {
+        min-height: 80vh; /* Footer ko 100vh ki zaroorat nahi */
+        padding: 6rem 2rem 4rem 2rem;
+        background: hsl(
+          260,
+          60%,
+          8%
+        ); /* Solid dark background jaisa reference mein hai */
+        align-items: flex-start; /* Content ko top par align karo */
+      }
+
+      .contact-wrapper {
+        width: min(1300px, 94%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr; /* Left col thoda bada */
+        gap: 4rem;
+      }
+
+      .contact-left-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start; /* Sab left-align rakho */
+      }
+
+      .contact-left-col .brand {
+        margin-bottom: 1rem;
+        font-size: 2rem; /* Thoda bada logo */
+      }
+
+      .footer-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: hsl(var(--accent)); /* Naya cyan color */
+        margin-bottom: -0.5rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .footer-links a {
+        color: hsl(var(--muted-foreground));
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: hsl(var(--foreground));
+      }
+
+      /* === NEW DOCK CSS === */
+      .dock-container {
+        position: relative;
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center; /* Dock ko center mein rakhega */
+      }
+      .dock {
+        display: flex;
+        align-items: flex-end; /* Icons neeche se align honge */
+        gap: 12px;
+        padding: 10px;
+        background: hsla(0, 0%, 100%, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid hsla(0, 0%, 100%, 0.2);
+        border-radius: 1rem;
+        height: 64px; /* Dock ki height (base icon size + padding) */
+      }
+      .dock-icon {
+        display: grid;
+        place-items: center;
+        width: 44px; /* Base size */
+        height: 44px; /* Base size */
+        background: hsla(0, 0%, 100%, 0.1);
+        border-radius: 0.75rem;
+        cursor: pointer;
+        /* Bahut zaroori: transform neeche se bada hoga */
+        transform-origin: bottom;
+        /* Smooth transition */
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
+          width 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
+          height 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .dock-icon img {
+        width: 30px;
+        height: 30px;
+      }
+
+      .address-cards-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        width: 100%;
+        margin-top: 1.5rem;
+      }
+      .address-card {
+        background: hsl(var(--card));
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border: 1px solid hsl(var(--border));
+      }
+      .address-card.full-width-card {
+        grid-column: 1 / -1; /* Yeh card poori width lega */
+      }
+      .address-card h4 {
+        color: hsl(var(--accent));
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+      }
+      .address-card p {
+        color: hsl(var(--muted-foreground));
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Right Column: Form */
+      .contact-right-col {
+        width: 100%;
+      }
+      .footer-form-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 2rem;
+      }
+
+      .footer-form .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .footer-form .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1.2rem;
+      }
+      .footer-form label {
+        font-size: 0.9rem;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+      }
+      .footer-form input,
+      .footer-form textarea {
+        padding: 0.9rem;
+        border-radius: var(--radius);
+        border: 1px solid hsl(var(--border));
+        background: hsl(var(--input)); /* User ke theme se match */
+        color: hsl(var(--foreground));
+        font-size: 1rem;
+        width: 100%;
+        transition: all 0.3s;
+      }
+      .footer-form input:focus,
+      .footer-form textarea:focus {
+        outline: none;
+        border-color: hsl(var(--accent));
+        box-shadow: 0 0 0 3px hsla(var(--accent), 0.2);
+      }
+
+      .footer-form .btn-submit {
+        background: hsl(var(--accent));
+        color: hsl(var(--background));
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 99px; /* Pill shape button */
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .footer-form .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px hsla(var(--accent), 0.3);
+      }
+
+      /* RESPONSIVE */
+
+      /* Contact Responsive */
+      @media (max-width: 900px) {
+        .contact-wrapper {
+          grid-template-columns: 1fr; /* Stack ho jaayega */
+          gap: 3rem;
+        }
+        .address-cards-grid {
+          grid-template-columns: 1fr; /* Address cards bhi stack honge */
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .about-container {
+          grid-template-columns: 1fr minmax(280px, 420px) 1fr;
+        }
+        .center-character {
+          height: 60vh;
+          max-height: 680px;
+        }
+        .intro {
+          max-width: 48ch;
+        }
+        /* make film-card slightly wider relative to viewport but capped */
+        .film-card {
+          width: min(420px, 44vw);
+          height: min(520px, 70vh);
+        }
+      }
+
+      @media (max-width: 880px) {
+        .about-container {
+          grid-template-columns: 1fr;
+          grid-auto-rows: auto;
+          text-align: center;
+        }
+        .about-text-left,
+        .about-text-right {
+          padding: 0 1rem;
+          text-align: center;
+        }
+        .center-character {
+          height: 46vh;
+          max-height: 520px;
+          margin: 0 auto;
+        }
+        .motto-card {
+          margin: 1.25rem auto 0;
+        }
+        /* On small screens we switch track behavior: stack cards vertically so they don't overflow */
+        .work-horizontal-track {
+          position: relative;
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+          padding: 1.5rem;
+          justify-items: center;
+          height: auto;
+          top: 0;
+        }
+        .film-card {
+          width: min(520px, 88%);
+          height: auto;
+          aspect-ratio: 2/3;
+        }
+        .work-spacer,
+        .work-spacer:first-child {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer-form .form-row {
+          grid-template-columns: 1fr; /* Name/Email ko stack karo */
+        }
+        .footer-form .form-row {
+          grid-template-columns: 1fr;
+        }
+        .testimonial-slider-container {
+          padding: 0 10px; /* Arrows ko thoda paas le aao */
+        }
+        .slider-arrow {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .center-character {
+          height: 38vh;
+        }
+        .about-title {
+          font-size: 2rem;
+        }
+        .intro {
+          font-size: 0.98rem;
+        }
+        .film-card {
+          width: 92%;
+          aspect-ratio: 2/3;
+        }
+        .footer-form-title {
+          font-size: 2rem;
+        }
+      }
+
+      .muted {
+        color: hsl(var(--muted-foreground));
+      }
+      .btn {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar" role="navigation">
+      <a href="#home" class="brand">
+        <!-- <span class="text-gradient">VV</span> -->
+        <img src="vatsal.png" alt="Vatsal Logo" class="brand-logo" />
+      </a>
+
+      <ul class="nav-links" id="nav-links-list">
+        <li><a href="#about" data-target="about">About</a></li>
+        <li><a href="#work" data-target="work">Our Work</a></li>
+        <li><a href="#clients" data-target="clients">Our Clients</a></li>
+        <li>
+          <a href="#contact" data-target="contact" class="nav-contact-btn"
+            >Contact</a
+          >
+        </li>
+      </ul>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <div class="nav-toggle-icon">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </nav>
+
+    <main id="home" class="hero">
+      <img
+        src="globe02[2].jpg"
+        alt="Globe"
+        class="page1-globe"
+        onerror="this.src='https://placehold.co/1920x1080/0a0a0a/0a0a0a?text='"
+      />
+      <img
+        src="vatsal.png"
+        alt="Vatsal"
+        class="name-image vatsal-logo"
+        onerror="this.src='https://placehold.co/600x150/FFFFFF/000000?text=VATSAL'"
+      />
+      <h2 class="hero-subtitle reveal">A MULTIMEDIA & TECHNOLOGY COMPANY</h2>
+      <a class="scroll-down-btn reveal" href="#about">Scroll Down</a>
+
+      <div class="model" data-strength="0.10"></div>
+      <div class="model" data-strength="0.08"></div>
+      <div class="model" data-strength="0.12"></div>
+      <div class="model" data-strength="0.05"></div>
+      <div class="model" data-strength="0.02"></div>
+      <div class="model" data-strength="0.07"></div>
+      <div class="model" data-strength="0.04"></div>
+      <div class="model" data-strength="0.09"></div>
+      <div class="model" data-strength="0.03"></div>
+      <div class="model" data-strength="0.06"></div>
+      <div class="model" data-strength="0.11"></div>
+      <div class="model" data-strength="0.05"></div>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <div class="about-container reveal">
+        <div class="about-text-left">
+          <div class="about-title-wrapper">
+            <h1 class="about-title">
+              About<br />
+              Vatsal<br />
+              Visuals
+            </h1>
+          </div>
+
+          <p class="intro">
+            At Vatsal Visuals, we turn imagination into impact. Founded by
+            Vatsal Shah, our creative studio brings stories to life through
+            visual storytelling, animation, and cinematic production.
+          </p>
+
+          <p class="intro">
+            From VFX and video editing to 2D/3D animation, photography, graphic
+            design, and social media content creation, we craft visuals that
+            connect, engage, and inspire.
+          </p>
+
+          <div class="motto-card">
+            <strong>Our Motto:</strong>
+            <div class="motto-quote">"Your Vision, Our Creation."</div>
+          </div>
+        </div>
+
+        <div class="about-character">
+          <img
+            src="character5.png"
+            alt="Filmmaker character"
+            class="center-character"
+            onerror="this.src='https://placehold.co/600x900/1a1a2e/9d4edd?text=Character'"
+          />
+        </div>
+
+        <div class="about-text-right">
+          <h4 class="about-pre-title">ABOUT US</h4>
+
+          <p class="pre-heading">
+            We believe in the transformative power of design. What really
+            fascinated us about visual effects, was its direct influence on
+            people. That little magic touch using technology translated an
+            aesthetic approach into powerful communications.
+          </p>
+
+          <p class="post-heading">
+            Whether it's a cinematic commercial, brand campaign, or digital
+            content, Vatsal Visuals is where creativity meets execution —
+            delivering results that move audiences and build brands.
+          </p>
+          <h4 class="about-pre-title">OUR FOCUS</h4>
+
+          <h2 class="services-list-heading">
+            VISUAL EFFECTS<br />ANIMATION<br />MOTION GRAPHICS<br />BRAND
+            CREATION
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK (fixed sizes & spacers) -->
+    <section id="work" class="page">
+      <div class="work-title-overlay">
+        <h2>Our <span>Work</span></h2>
+        <p class="muted">Scroll to explore our films</p>
+      </div>
+
+      <div class="work-horizontal-track" id="work-track">
+        <div class="work-spacer"></div>
+
+        <div class="film-card">
+          <img
+            src="poster1.jpg"
+            alt="Pravas"
+            onerror="this.src='https://placehold.co/500x700/1a1a2e/9d4edd?text=Pravas'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>Pravas</h3>
+            <div class="film-card-info-meta">
+              <span>Family Drama</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-card">
+          <img
+            src="poster2.jpg"
+            alt="Karma Wallet"
+            onerror="this.src='https://placehold.co/500x700/2d1b69/e74c3c?text=Karma+Wallet'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>કર્મ Wallet</h3>
+            <div class="film-card-info-meta">
+              <span>Drama-Thriller</span><span>•</span><span>2024</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-card">
+          <img
+            src="poster3.jpg"
+            alt="It's Just 20RS"
+            onerror="this.src='https://placehold.co/500x700/1a1a2e/f39c12?text=20RS'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>It's Just 20RS</h3>
+            <div class="film-card-info-meta">
+              <span>Social Drama</span><span>•</span><span>2024</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-card">
+          <img
+            src="https://placehold.co/500x700/16213e/00d9ff?text=Coming+Soon"
+            alt="Coming Soon"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>Upcoming Project</h3>
+            <div class="film-card-info-meta">
+              <span>Mystery</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-card">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+5"
+            alt="Project 5"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-spacer"></div>
+      </div>
+    </section>
+
+    <!-- CLIENTS / CONTACT (kept simple) -->
+    <section id="clients" class="page">
+      <div class="clients-wrapper reveal">
+        <h2 class="clients-title">OUR CLIENTS</h2>
+
+        <div class="client-logo-grid">
+          <div class="logo-item">
+            <img src="LOGOS/logo1.jpg" alt="Client 1" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo2.jpg" alt="Client 2" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo3.png" alt="Client 3" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo4.png" alt="Client 4" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo5.png" alt="Client 5" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo6.jpeg" alt="Client 6" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo7.png" alt="Client 7" />
+          </div>
+
+          <div class="logo-item">
+            <img src="LOGOS/logo8.png" alt="Client 8" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="contact-wrapper reveal">
+        <div class="contact-left-col">
+          <a href="#home" class="brand">
+            <img src="vatsal.png" alt="Vatsal Logo" class="brand-logo" />
+          </a>
+
+          <div class="dock-container">
+            <div class="dock" id="dock">
+              <a href="#" class="dock-icon" aria-label="Facebook">
+                <img src="facebook_3536394.png" alt="" />
+              </a>
+
+              <a href="#" class="dock-icon" aria-label="Instagram">
+                <img src="instagram_4923005.png" alt="" />
+              </a>
+
+              <a href="#" class="dock-icon" aria-label="YouTube">
+                <img src="youtube_3128307.png" alt="" />
+              </a>
+            </div>
+          </div>
+
+          <div class="address-cards-grid">
+            <div class="address-card">
+              <h4>Ahmedabad</h4>
+              <p>Navarangpur, Ahmedabad</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right-col">
+          <h2 class="footer-form-title">Have a question?</h2>
+          <form id="footer-contact-form" class="footer-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="footer-name">Name</label>
+                <input id="footer-name" name="name" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="footer-email">Email</label>
+                <input id="footer-email" name="email" type="email" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="footer-phone">Phone</label>
+              <input id="footer-phone" name="phone" type="tel" />
+            </div>
+            <div class="form-group">
+              <label for="footer-message">Message</label>
+              <textarea
+                id="footer-message"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+            <div class="submit-row">
+              <button type="submit" class="btn btn-submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+      // Orbiting models with parallax
+      (function () {
+        const models = gsap.utils.toArray(".model");
+        // anchor to header logo OR center-character (whichever exists)
+        const vatsalImage = document.querySelector(
+          ".vatsal-logo, .center-character"
+        );
+        const heroContainer = document.getElementById("home");
+        if (!vatsalImage || !heroContainer) return;
+
+        let imageCenterX_relative = 0;
+        let imageCenterY_relative = 0;
+        let imageWidth = 0;
+        let imageHeight = 0;
+
+        function setModelPositions() {
+          const imageRect = vatsalImage.getBoundingClientRect();
+          const containerRect = heroContainer.getBoundingClientRect();
+          imageCenterX_relative =
+            imageRect.left - containerRect.left + imageRect.width / 2;
+          imageCenterY_relative =
+            imageRect.top - containerRect.top + imageRect.height / 2;
+          imageWidth = imageRect.width;
+          imageHeight = imageRect.height;
+
+          const dotPositions = [
+            [-0.46, -0.4],
+            [-0.38, -0.1],
+            [-0.15, -0.42],
+            [0.14, -0.42],
+            [0.45, -0.38],
+            [-0.16, 0.12],
+            [0.12, 0.15],
+            [0.38, 0.05],
+            [-0.48, 0.4],
+            [-0.1, 0.45],
+            [0.22, 0.45],
+            [0.46, 0.42],
+          ];
+
+          models.forEach((m, i) => {
+            if (i < dotPositions.length) {
+              const pos = dotPositions[i];
+              const x_offset = pos[0] * imageWidth;
+              const y_offset = pos[1] * imageHeight;
+              const x = imageCenterX_relative + x_offset;
+              const y = imageCenterY_relative + y_offset;
+              gsap.set(m, {
+                left: x + "px",
+                top: y + "px",
+                x: 0,
+                y: 0,
+                opacity: 1,
+              });
+            } else {
+              gsap.set(m, { opacity: 0 });
+            }
+          });
+        }
+
+        function initMouseParallax() {
+          document.addEventListener("mousemove", (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            const rect = vatsalImage.getBoundingClientRect();
+            const imgVP_X = rect.left + rect.width / 2;
+            const imgVP_Y = rect.top + rect.height / 2;
+            const dx = mouseX - imgVP_X;
+            const dy = mouseY - imgVP_Y;
+
+            models.forEach((m, i) => {
+              const strength = parseFloat(m.dataset.strength) || 0.1;
+              const direction = i % 2 === 0 ? 1 : -1;
+              const moveX = dx * strength * direction;
+              const moveY = dy * strength * direction;
+              gsap.to(m, {
+                x: moveX,
+                y: moveY,
+                duration: 0.8,
+                ease: "power2.out",
+              });
+            });
+          });
+        }
+
+        gsap.from(".page1-globe", {
+          y: 100,
+          opacity: 0,
+          duration: 1.5,
+          ease: "power2.out",
+        });
+        gsap.from(".vatsal-logo", { opacity: 0, duration: 1.0, delay: 0.5 });
+
+        function onImagesLoaded() {
+          setModelPositions();
+          initMouseParallax();
+          gsap.from(".model", {
+            scale: 0,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.05,
+            ease: "back.out(1.7)",
+          });
+        }
+
+        if (vatsalImage.complete) {
+          onImagesLoaded();
+        } else {
+          vatsalImage.onload = onImagesLoaded;
+        }
+
+        addEventListener("resize", setModelPositions);
+      })();
+
+      // Reveal on scroll
+      (function () {
+        const items = document.querySelectorAll(".reveal");
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add("in-view");
+            });
+          },
+          { threshold: 0.18 }
+        );
+        items.forEach((i) => io.observe(i));
+      })();
+
+      // Active nav link
+      (function () {
+        const navLinks = document.querySelectorAll(".nav-links a");
+        const navbar = document.querySelector(".navbar");
+        const sections = Array.from(navLinks).map((a) =>
+          document.getElementById(a.getAttribute("href").slice(1))
+        );
+        const allSections = [
+          document.getElementById("home"),
+          ...sections.filter(Boolean),
+        ];
+
+        function onScroll() {
+          const y = window.scrollY + window.innerHeight / 3;
+          let current = allSections[0];
+          for (const s of allSections) {
+            if (!s) continue;
+            if (s.offsetTop <= y) current = s;
+          }
+          navLinks.forEach((a) => a.classList.remove("active"));
+          const id = current && current.id;
+          const activeLink = Array.from(navLinks).find(
+            (a) => a.getAttribute("href").slice(1) === id
+          );
+          if (activeLink) activeLink.classList.add("active");
+          if (window.scrollY > 50) navbar.classList.add("scrolled");
+          else navbar.classList.remove("scrolled");
+        }
+
+        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("load", onScroll);
+        addEventListener("resize", onScroll);
+      })();
+
+      // Contact form demo
+      (function () {
+        const form = document.getElementById("contact-form");
+        const msg = document.getElementById("form-msg");
+        if (!form) return;
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          msg.innerHTML = "Sending... (demo)";
+          setTimeout(() => {
+            msg.innerHTML = "✓ Message sent! We'll reply soon. (demo mode)";
+            form.reset();
+          }, 800);
+        });
+      })();
+
+      // Mobile navbar toggle
+      (function () {
+        const navToggle = document.querySelector(".nav-toggle");
+        const body = document.body;
+        const navLinks = document.querySelectorAll(".nav-links a");
+        if (navToggle) {
+          navToggle.addEventListener("click", () =>
+            body.classList.toggle("nav-open")
+          );
+        }
+        navLinks.forEach((link) =>
+          link.addEventListener("click", () => {
+            if (body.classList.contains("nav-open"))
+              body.classList.remove("nav-open");
+          })
+        );
+      })();
+
+      // Horizontal scroll animation for work section
+      (function () {
+        gsap.registerPlugin(ScrollTrigger);
+        const section = document.querySelector("#work");
+        const scrollContainer = document.querySelector("#work-track");
+        const filmCards = gsap.utils.toArray(".film-card");
+        function initModernHorizontalScroll() {
+          if (!section || !scrollContainer || filmCards.length === 0) return;
+          let scrollWidth = scrollContainer.scrollWidth - window.innerWidth;
+          const scrollTween = gsap.to(scrollContainer, {
+            x: -scrollWidth,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              pin: true,
+              scrub: 1,
+              end: () => `+=${scrollWidth}`,
+              invalidateOnRefresh: true,
+            },
+          });
+          filmCards.forEach((card) => {
+            gsap.fromTo(
+              card,
+              { opacity: 0.4, scale: 0.85 },
+              {
+                opacity: 1,
+                scale: 1,
+                ease: "power1.inOut",
+                scrollTrigger: {
+                  trigger: card,
+                  containerAnimation: scrollTween,
+                  start: "left right",
+                  end: "center center",
+                  scrub: true,
+                },
+              }
+            );
+          });
+        }
+        window.addEventListener("load", initModernHorizontalScroll);
+      })();
+
+      // Hide navbar on scroll down
+      (function () {
+        const navbar = document.querySelector(".navbar");
+        if (!navbar) return;
+        let lastScrollY = window.scrollY;
+        window.addEventListener(
+          "scroll",
+          () => {
+            const currentScrollY = window.scrollY;
+            if (document.body.classList.contains("nav-open")) return;
+            if (currentScrollY > lastScrollY && currentScrollY > 100)
+              navbar.classList.add("navbar-hidden");
+            else navbar.classList.remove("navbar-hidden");
+            lastScrollY = currentScrollY;
+          },
+          { passive: true }
+        );
+      })();
+
+      // === Dock Magnification Effect ===
+      (function () {
+        const dock = document.getElementById("dock");
+        if (!dock) return;
+
+        const icons = gsap.utils.toArray(".dock-icon");
+        const maxDistance = 80; // Kitni door se effect shuru ho (React prop: 100)
+        const baseSize = 44; // Icon ka base size (CSS se match)
+        const maxSize = 72; // Max magnification size (React prop: 60)
+
+        // Mouse move listener poore dock container par
+        dock.addEventListener("mousemove", (e) => {
+          const rect = dock.getBoundingClientRect();
+          const mouseX = e.clientX - rect.left;
+
+          icons.forEach((icon) => {
+            const iconRect = icon.getBoundingClientRect();
+            const iconCenterX = iconRect.left - rect.left + iconRect.width / 2;
+
+            const distance = Math.abs(mouseX - iconCenterX);
+
+            if (distance < maxDistance) {
+              // Hum distance ke base par 0 se 1 tak ka score banate hain
+              const proximity = 1 - distance / maxDistance;
+
+              // Naya size calculate karte hain
+              const newSize = baseSize + (maxSize - baseSize) * proximity;
+
+              // GSAP se smoothly animate karte hain
+              gsap.to(icon, {
+                width: newSize,
+                height: newSize,
+                duration: 0.2,
+                ease: "power2.out",
+              });
+            } else {
+              // Agar mouse door hai, toh base size par reset karo
+              gsap.to(icon, {
+                width: baseSize,
+                height: baseSize,
+                duration: 0.2,
+                ease: "power2.out",
+              });
+            }
+          });
+        });
+
+        // Jab mouse dock se bahar jaaye, sab reset kar do
+        dock.addEventListener("mouseleave", () => {
+          gsap.to(icons, {
+            width: baseSize,
+            height: baseSize,
+            duration: 0.2,
+            ease: "power2.out",
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>VATSAL — Multimedia & Technology Company</title>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+      /* === LOADER ANIMATION STYLES === */
+
+/* The Container for the whole loading sequence */
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999; /* Must be on top of everything */
+    pointer-events: none; /* Let clicks pass through after animation */
+}
+
+/* Common Styles for both overlays */
+.preloader, .loader-split {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000; /* Black background like the video */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* The "Split" overlay sits underneath initially */
+.loader-split {
+    z-index: 1;
+    background: #000;
+}
+
+.loader-content {
+    position: relative;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Typography for the Loader */
+.intro-title, .outro-title {
+    position: absolute;
+    font-family: 'Inter', sans-serif; /* Matching your theme */
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -0.02em;
+    display: flex; /* Essential for splitting chars */
+}
+
+/* Outro title is hidden initially */
+.outro-title {
+    opacity: 0; 
+}
+
+/* Hide the main website content initially */
+.website-content {
+    opacity: 0;
+    visibility: hidden;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+      /* === THEME VARIABLES === */
+      :root {
+        --foreground: 0 0% 98%;
+        --card: 260 50% 12%;
+        --card-foreground: 0 0% 98%;
+        --accent: 320 80% 55%;
+        --accent-foreground: 0 0% 100%;
+        --muted-foreground: 240 10% 75%;
+        --border: 260 30% 25%;
+        --input: 260 30% 25%;
+        --radius: 0.75rem;
+        --gradient-accent: linear-gradient(135deg, #ff00cc, #333399);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* --- GLOBAL OVERFLOW FIX --- */
+      html, body {
+        scroll-behavior: auto;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+        position: relative;
+        /* Initially hide scrollbar while loading */
+        overflow-y: hidden;
+      }
+      body.page-loaded { overflow-y: auto; }
+
+
+      /* === PRELOADER STYLES === */
+      #main-content {
+          visibility: hidden; /* Hide content until animation is ready */
+      }
+
+      #preloader-top, #preloader-bottom {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 9999;
+        background-color: #05020a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      
+      /* CLIP PATH FOR SPLIT EFFECT */
+      #preloader-top {
+        clip-path: inset(0 0 50% 0);
+      }
+      #preloader-bottom {
+        clip-path: inset(50% 0 0 0);
+      }
+
+      /* Loading Text Style */
+      .loading-text {
+        font-family: 'Inter', sans-serif;
+        color: white;
+        font-size: 5rem;
+        font-weight: 800;
+        text-align: center;
+        position: absolute;
+        width: 100%;
+      }
+      
+      /* === NAVBAR (CENTERED DOCK) FIX === */
+      .navbar {
+        position: fixed; top: 20px; left: 50%; transform: translateX(-50%); 
+        width: 90%; max-width: 1000px; z-index: 120; border-radius: 50px; 
+        background: rgba(15, 15, 25, 0.8); backdrop-filter: blur(15px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex; justify-content: space-between; align-items: center; padding: 10px 30px; transition: all 0.4s ease;
+      }
+      .navbar.navbar-hidden { transform: translate(-50%, -150%); }
+      .navbar.scrolled { background: rgba(15, 15, 25, 0.95); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); }
+      .brand { color: hsl(var(--foreground)); font-weight: 700; font-size: 1.5rem; z-index: 130; }
+      .nav-links { display: flex; gap: 8px; list-style: none; align-items: center; }
+      .nav-links a { color: hsl(var(--foreground)); text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 99px; font-size: 0.9rem; position: relative; }
+      .nav-links a.nav-contact-btn { background: var(--gradient-accent); color: hsl(var(--accent-foreground)); font-weight: 700; padding: 8px 20px; box-shadow: 0 4px 15px hsla(280, 80%, 60%, 0.3); }
+      .nav-toggle { display: none; background: none; border: none; cursor: pointer; z-index: 130; }
+      .nav-toggle-icon span { display: block; width: 30px; height: 3px; background: white; margin: 5px 0; transition: 0.3s; }
+      .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; position: relative; overflow: hidden; }
+      .work-horizontal-track { position: absolute; top: 5%; left: 0; height: 100%; display: flex; align-items: center; gap: 2rem; padding: 0 6vw; width: max-content; will-change: transform; }
+      .film-card { position: relative; width: min(340px, 34vw); height: min(480px, 68vh); flex-shrink: 0; border-radius: 1rem; overflow: hidden; cursor: pointer; transition: all 0.4s; border: 2px solid transparent; }
+      
+      /* ... Rest of existing styles (Work, Clients, Contact) ... */
+
+      @media (max-width: 768px) {
+        .navbar { top: 10px; width: 95%; border-radius: 12px; padding: 10px 15px; }
+        .nav-links { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(5, 2, 10, 0.95); backdrop-filter: blur(20px); flex-direction: column; justify-content: center; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1); z-index: 200; }
+        .nav-toggle { display: block; }
+        .work-horizontal-track { display: flex !important; overflow-x: scroll !important; width: 100% !important; padding: 0 1rem 2rem 1rem !important; gap: 1rem; transform: none !important; scroll-snap-type: x mandatory; }
+        .film-card { width: 85vw !important; height: 50vh !important; flex-shrink: 0; scroll-snap-align: center; opacity: 1; transform: none; }
+        .testimonial-glass-card { width: 95%; padding: 1.5rem; }
+      }
+    </style>
+  </head>
+
+  <body>
+   <div class="loader-container">
+        <div class="preloader">
+            <div class="loader-content">
+                <h1 class="intro-title">Vatsal</h1>
+                <h1 class="outro-title">Visuals</h1>
+            </div>
+        </div>
+        <div class="loader-split">
+            <div class="loader-content">
+                <h1 class="intro-title">Vatsal</h1>
+                <h1 class="outro-title">Visuals</h1>
+            </div>
+        </div>
+    </div>
+    
+    <div id="main-content">
+      <nav class="navbar">
+        <a href="#home" class="brand"
+          ><img
+            src="vatsal.png"
+            alt="Vatsal Logo"
+            class="brand-logo"
+            onerror="this.style.display='none';this.parentElement.innerHTML='VATSAL'"
+        /></a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#clients">Our Clients</a></li>
+          <li><a href="#contact" class="nav-contact-btn">Contact</a></li>
+        </ul>
+        <button class="nav-toggle">
+          <div class="nav-toggle-icon">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+      </nav>
+
+      <main id="home" class="hero">
+        <img
+          src="globe02[2].jpg"
+          alt="Globe"
+          class="page1-globe"
+          onerror="this.src='https://placehold.co/1920x1080/0a0a0a/0a0a0a?text='"
+        />
+        <img
+          src="vatsal.png"
+          alt="Vatsal"
+          class="name-image vatsal-logo gsap-reveal-hero"
+          onerror="this.src='https://placehold.co/600x150/FFFFFF/000000?text=VATSAL'"
+        />
+        <h2 class="hero-subtitle gsap-reveal-hero">
+          A MULTIMEDIA & TECHNOLOGY COMPANY
+        </h2>
+        <a class="scroll-down-btn gsap-reveal-hero" href="#about">Scroll Down</a>
+      </main>
+
+      <section id="about" class="page">
+        <div class="about-container">
+          <div class="about-text-left">
+            <div class="about-title-wrapper">
+              <h1 class="about-title gsap-reveal">
+                About<br />Vatsal<br />Visuals
+              </h1>
+            </div>
+            <p class="intro gsap-reveal">
+              At Vatsal Visuals, we turn imagination into impact. Founded by
+              Vatsal Shah, our creative studio brings stories to life through
+              visual storytelling, animation, and cinematic production.
+            </p>
+            <p class="intro gsap-reveal">
+              From VFX and video editing to 2D/3D animation, photography, graphic
+              design, and social media content creation, we craft visuals that
+              connect, engage, and inspire.
+            </p>
+            <div class="motto-card gsap-reveal">
+              <strong>Our Motto:</strong>
+              <div class="motto-quote">"Your Vision, Our Creation."</div>
+            </div>
+          </div>
+          <div class="about-character">
+            <img
+              src="character5.png"
+              alt="Filmmaker character"
+              class="center-character gsap-reveal"
+              onerror="this.src='https://placehold.co/600x900/1a1a2e/9d4edd?text=Character'"
+            />
+          </div>
+          <div class="about-text-right">
+            <p class="pre-heading gsap-reveal">
+              We believe in the transformative power of design. What really
+              fascinated us about visual effects was its direct influence on
+              people.
+            </p>
+            <h4 class="about-pre-title gsap-reveal">OUR FOCUS</h4>
+            <h2 class="services-list-heading gsap-reveal">
+              VISUAL EFFECTS<br />ANIMATION<br />MOTION GRAPHICS<br />BRAND
+              CREATION
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="page">
+        <div class="work-title-overlay">
+          <h2 class="gsap-reveal">Our <span>Work</span></h2>
+          <p class="muted gsap-reveal">Scroll to explore our films</p>
+        </div>
+
+        <div class="work-filter">
+            <button class="filter-toggle-btn" type="button">
+              Filter by Category <span class="icon">▾</span>
+            </button>
+            <div class="filter-menu">
+              <button type="button" data-category="all" class="active">All</button>
+              <button type="button" data-category="fmcg">FMCG</button>
+              <button type="button" data-category="production">Production</button>
+              <button type="button" data-category="religious">Religious</button>
+              <button type="button" data-category="brands">Brands</button>
+            </div>
+        </div>
+
+        <div class="work-horizontal-track" id="work-track">
+          <div class="work-spacer"></div>
+          <div class="film-card" data-category="production">
+            <img
+              src="poster1.jpg"
+              alt="Pravas"
+              onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=Pravas'"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>Pravas</h3>
+              <div class="film-card-info-meta">
+                <span>Family Drama</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="production">
+            <img
+              src="poster2.jpg"
+              alt="Karma Wallet"
+              onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=Karma'"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>કર્મ Wallet</h3>
+              <div class="film-card-info-meta">
+                <span>Drama-Thriller</span><span>•</span><span>2024</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="production">
+            <img
+              src="poster3.jpg"
+              alt="It's Just 20RS"
+              onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=20RS'"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>It's Just 20RS</h3>
+              <div class="film-card-info-meta">
+                <span>Social Drama</span><span>•</span><span>2024</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="fmcg">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+4"
+              alt="Project 4"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>Upcoming Project</h3>
+              <div class="film-card-info-meta">
+                <span>Mystery</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="fmcg">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+5"
+              alt="Project 5"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="fmcg">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+6"
+              alt="Project 5"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="religious">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+7"
+              alt="Project 5"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="religious">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+8"
+              alt="Project 5"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="religious">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+9"
+              alt="Project 5"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="brands">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+10"
+              alt="Project 10"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="brands">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+11"
+              alt="Project 11"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="brands">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+12"
+              alt="Project 5"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="film-card" data-category="production">
+            <img
+              src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+13"
+              alt="Project 13"
+            />
+            <div class="film-card-overlay"></div>
+            <div class="film-card-info">
+              <h3>New Vision</h3>
+              <div class="film-card-info-meta">
+                <span>Sci-Fi</span><span>•</span><span>2025</span>
+              </div>
+              <div class="film-card-buttons">
+                <button class="btn-primary">Play</button
+                ><button class="btn-secondary">More Info</button>
+              </div>
+            </div>
+          </div>
+          <div class="work-spacer"></div>
+        </div>
+      </section>
+
+      <section id="clients" class="page">
+        <img
+          src="client.jpg"
+          alt=""
+          class="client-bg-image"
+          onerror="this.style.display='none'"
+        />
+        <div class="clients-wrapper">
+          <h2 class="clients-title gsap-reveal">CLIENTS' SPEAK</h2>
+
+          <div class="testimonial-glass-card gsap-reveal">
+            <div class="testimonial-slider-container">
+              <button class="slider-arrow prev" id="slider-prev">&#10094;</button>
+              <div class="testimonial-slider">
+                <div
+                  class="testimonial-slide active"
+                  data-quote="A dependable partner. They tick all the right boxes... good quality, on time, competitive price."
+                >
+                  <div class="quote-text-area"></div>
+                  <div class="author-info">
+                    <img
+                      src="https://placehold.co/100x100/FFFFFF/000000?text=A"
+                      alt="Anshuman"
+                      class="testimonial-author-img"
+                    />
+                    <div>
+                      <h4 class="testimonial-author-name">Anshuman Misra</h4>
+                      <p class="testimonial-author-company">
+                        Director - Hermes Media
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="testimonial-slide"
+                  data-quote="The creativity and technical skill are unmatched. They transformed our vision into a stunning reality."
+                >
+                  <div class="quote-text-area"></div>
+                  <div class="author-info">
+                    <img
+                      src="https://placehold.co/100x100/EEEEEE/000000?text=R"
+                      alt="Rohan"
+                      class="testimonial-author-img"
+                    />
+                    <div>
+                      <h4 class="testimonial-author-name">Rohan Gupta</h4>
+                      <p class="testimonial-author-company">
+                        Marketing Head - ZeeTV
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="testimonial-slide"
+                  data-quote="Fast, reliable, and incredibly talented. The final product exceeded all our expectations."
+                >
+                  <div class="quote-text-area"></div>
+                  <div class="author-info">
+                    <img
+                      src="https://placehold.co/100x100/DDDDDD/000000?text=P"
+                      alt="Priya"
+                      class="testimonial-author-img"
+                    />
+                    <div>
+                      <h4 class="testimonial-author-name">Priya Sharma</h4>
+                      <p class="testimonial-author-company">Founder - Percept</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="slider-arrow next" id="slider-next">&#10095;</button>
+            </div>
+          </div>
+
+          <h2 class="clients-title gsap-reveal" style="margin-top: 4rem">
+            OUR CLIENTS
+          </h2>
+          <div class="client-logo-grid gsap-reveal">
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/01 (2).png"
+                alt="Client 1"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/01.png"
+                alt="Client 2"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/02.png"
+                alt="Client 3"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/03.png"
+                alt="Client 4"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/04.png"
+                alt="Client 5"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/05 s.png"
+                alt="Client 6"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/06.png"
+                alt="Client 7"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/07.png"
+                alt="Client 8"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/08.png"
+                alt="Client 8"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/09.png"
+                alt="Client 8"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/10.png"
+                alt="Client 8"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+            <div class="logo-item">
+              <img
+                src="LOGO PNG/RIDE91 Logo-01 (1).png"
+                alt="Client 8"
+                onerror="this.src='https://placehold.co/100x50?text=Logo'"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="contact-wrapper">
+          <div class="contact-left-col">
+            <a href="#home" class="brand"
+              ><img
+                src="vatsal.png"
+                alt="Vatsal Logo"
+                class="brand-logo"
+                onerror="this.style.display='none';this.parentElement.innerHTML='VATSAL'"
+            /></a>
+            <div class="dock-container gsap-reveal">
+              <div class="dock" id="dock">
+                <a href="#" class="dock-icon" aria-label="Facebook"
+                  ><img
+                    src="facebook_3536394.png"
+                    alt=""
+                    onerror="this.src='https://placehold.co/30x30?text=F'"
+                /></a>
+                <a href="#" class="dock-icon" aria-label="Instagram"
+                  ><img
+                    src="instagram_4923005.png"
+                    alt=""
+                    onerror="this.src='https://placehold.co/30x30?text=I'"
+                /></a>
+                <a href="#" class="dock-icon" aria-label="YouTube"
+                  ><img
+                    src="youtube_3128307.png"
+                    alt=""
+                    onerror="this.src='https://placehold.co/30x30?text=Y'"
+                /></a>
+              </div>
+            </div>
+            <div class="address-cards-grid gsap-reveal">
+              <div class="address-card">
+                <h4>Ahmedabad</h4>
+                <p>Navarangpur, Ahmedabad</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-right-col">
+            <h2 class="footer-form-title gsap-reveal">Have a question?</h2>
+            <form id="footer-contact-form" class="footer-form gsap-reveal">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Name</label><input name="name" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label>Email</label><input name="email" type="email" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Phone</label><input name="phone" type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Message</label
+                ><textarea name="message" rows="5" required></textarea>
+              </div>
+              <div class="submit-row">
+                <button type="submit" class="btn btn-submit">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    // 1. REGISTER GSAP
+    gsap.registerPlugin(ScrollTrigger);
+  
+    // =================================================================
+    // PART A: LOADER ANIMATION LOGIC
+    // =================================================================
+  
+    // Helper: Split Text
+    function splitTextIntoSpans(selector) {
+      const elements = document.querySelectorAll(selector);
+      elements.forEach((el) => {
+        const text = el.innerText;
+        el.innerHTML = text
+          .split("")
+          .map((char) => `<span style="display:inline-block; transform-origin:center;">${char}</span>`)
+          .join("");
+      });
+    }
+  
+    // Initialize Splits
+    splitTextIntoSpans(".intro-title");
+    splitTextIntoSpans(".outro-title");
+  
+    // The Loader Timeline definition
+    function loaderAnimation() {
+      const tl = gsap.timeline();
+      
+      const introChars = document.querySelectorAll(".preloader .intro-title span");
+      const outroChars = document.querySelectorAll(".preloader .outro-title span");
+      const splitOutroChars = document.querySelectorAll(".loader-split .outro-title span");
+  
+      // 1. Setup Initial States
+      gsap.set(".outro-title", { opacity: 1 });
+      gsap.set(outroChars, { y: "150%" }); 
+      gsap.set(introChars, { y: "150%" }); 
+      
+      // Sync split layer
+      gsap.set(".loader-split .intro-title", { opacity: 0 }); 
+      gsap.set(".loader-split .outro-title", { opacity: 0 });
+  
+      // 2. Animate "VATSAL" Up
+      tl.to(introChars, {
+        y: "0%",
+        duration: 1,
+        stagger: 0.05,
+        ease: "power4.out",
+      });
+  
+      // 3. The Switch: "atsal" goes up, "isuals" comes up
+      const introRest = Array.from(introChars).slice(1); // 'atsal'
+      
+      tl.to(introRest, {
+        y: "-150%",
+        duration: 0.8,
+        stagger: 0.03,
+        ease: "power3.inOut",
+        delay: 0.2
+      }, "switch");
+  
+      tl.to(outroChars, {
+        y: "0%",
+        duration: 0.8,
+        stagger: 0.03,
+        ease: "power3.inOut",
+      }, "switch");
+  
+      // 4. Prepare for Split (Clip Path Setup)
+      tl.add(() => {
+        gsap.set(".loader-split .intro-title", { opacity: 0 }); 
+        gsap.set(".loader-split .outro-title", { opacity: 1 }); 
+        gsap.set(splitOutroChars, { y: "0%" }); 
+        
+        // Clip the two layers
+        gsap.set(".preloader", { clipPath: "polygon(0 0, 100% 0, 100% 50%, 0 50%)" });
+        gsap.set(".loader-split", { clipPath: "polygon(0 50%, 100% 50%, 100% 100%, 0 100%)" });
+      });
+  
+      // 5. The Split Reveal
+      tl.to(".preloader", {
+        y: "-100%",
+        duration: 1.2,
+        ease: "power4.inOut",
+      }, "split");
+  
+      tl.to(".loader-split", {
+        y: "100%",
+        duration: 1.2,
+        ease: "power4.inOut",
+      }, "split");
+  
+      // 6. Reveal Main Content
+      tl.to(".website-content", {
+        visibility: "visible",
+        opacity: 1,
+        duration: 0.1,
+      }, "split-=1.2");
+      
+      // Scale effect for main site
+      tl.from(".website-content", {
+          scale: 1.2,
+          duration: 1.5,
+          ease: "power4.out",
+      }, "split-=1.2");
+      
+      return tl;
+    }
+  
+    // =================================================================
+    // PART B: MAIN SITE LOGIC (Wrapped in function)
+    // =================================================================
+    function initSite() {
+        
+        // 1. INITIALIZE LENIS
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+        });
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // 2. HERO ELEMENTS ENTRANCE (Now runs after loader)
+        gsap.from(".page1-globe", {
+            y: 100,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power2.out",
+        });
+        gsap.to(".gsap-reveal-hero", {
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.1,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        // 3. SCROLL REVEAL ANIMATIONS
+        const revealItems = document.querySelectorAll(".gsap-reveal");
+        revealItems.forEach((item) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out",
+                scrollTrigger: { 
+                    trigger: item, 
+                    start: "top 85%",
+                    toggleActions: "play none none reverse" 
+                },
+            });
+        });
+
+        // 4. MAGNETIC BUTTONS (Desktop Only)
+        if (window.matchMedia("(min-width: 1025px)").matches) {
+            const buttons = document.querySelectorAll(
+                ".nav-contact-btn, .btn-primary, .btn-secondary, .slider-arrow"
+            );
+            buttons.forEach((btn) => {
+                btn.addEventListener("mousemove", (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, {
+                        x: x * 0.3,
+                        y: y * 0.3,
+                        duration: 0.3,
+                        ease: "power2.out",
+                    });
+                });
+                btn.addEventListener("mouseleave", () => {
+                    gsap.to(btn, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.5,
+                        ease: "elastic.out(1, 0.3)",
+                    });
+                });
+            });
+        }
+
+        // 5. NAVBAR SCROLL LOGIC
+        const navbar = document.querySelector(".navbar");
+        let lastScrollY = window.scrollY;
+        window.addEventListener("scroll", () => {
+            const currentScrollY = window.scrollY;
+            if (currentScrollY > lastScrollY && currentScrollY > 100)
+                navbar.classList.add("navbar-hidden");
+            else 
+                navbar.classList.remove("navbar-hidden");
+            
+            if (currentScrollY > 50) 
+                navbar.classList.add("scrolled");
+            else 
+                navbar.classList.remove("scrolled");
+            
+            lastScrollY = currentScrollY;
+        }, { passive: true });
+
+        const navToggle = document.querySelector(".nav-toggle");
+        if (navToggle) {
+            navToggle.addEventListener("click", () =>
+                document.body.classList.toggle("nav-open")
+            );
+            document.querySelectorAll(".nav-links a").forEach((l) =>
+                l.addEventListener("click", () =>
+                    document.body.classList.remove("nav-open")
+                )
+            );
+        }
+
+        // 6. WORK SECTION - FILTER LOGIC
+        const filterToggleBtn = document.querySelector(".filter-toggle-btn");
+        const filterMenu = document.querySelector(".filter-menu");
+        const filterButtons = document.querySelectorAll(".filter-menu button");
+        
+        if(filterToggleBtn && filterMenu) {
+            filterToggleBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                filterMenu.classList.toggle("open");
+            });
+            document.addEventListener("click", (e) => {
+                if (!filterToggleBtn.contains(e.target) && !filterMenu.contains(e.target)) {
+                    filterMenu.classList.remove("open");
+                }
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                filterToggleBtn.innerHTML = `Filter: ${btn.textContent} <span class="icon">▾</span>`;
+                
+                const category = btn.getAttribute("data-category");
+                const cards = document.querySelectorAll(".film-card");
+                
+                cards.forEach(card => {
+                    if (category === "all" || card.getAttribute("data-category") === category) {
+                        gsap.to(card, {
+                            display: "block",
+                            opacity: 1,
+                            scale: 1,
+                            width: window.innerWidth > 768 ? "min(340px, 34vw)" : "80vw",
+                            duration: 0.5
+                        });
+                    } else {
+                        gsap.to(card, {
+                            display: "none",
+                            opacity: 0,
+                            scale: 0,
+                            width: 0,
+                            duration: 0.5
+                        });
+                    }
+                });
+                
+                filterMenu.classList.remove("open");
+                setTimeout(() => { ScrollTrigger.refresh(); }, 550);
+            });
+        });
+
+        // 7. WORK SECTION - HORIZONTAL SCROLL (DESKTOP)
+        const workSection = document.querySelector("#work");
+        const workTrack = document.querySelector("#work-track");
+
+        if (workSection && workTrack) {
+            ScrollTrigger.matchMedia({
+                "(min-width: 769px)": function () {
+                    function getScrollAmount() {
+                        let trackWidth = workTrack.scrollWidth;
+                        return -(trackWidth - window.innerWidth);
+                    }
+
+                    const scrollTween = gsap.to(workTrack, {
+                        x: getScrollAmount,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: workSection,
+                            pin: true,
+                            scrub: 1,
+                            end: () => `+=${workTrack.scrollWidth - window.innerWidth}`,
+                            invalidateOnRefresh: true,
+                        },
+                    });
+
+                    const filmCards = gsap.utils.toArray(".film-card");
+                    filmCards.forEach((card) => {
+                        gsap.fromTo(card,
+                            { opacity: 0.6, scale: 0.9 },
+                            {
+                                opacity: 1,
+                                scale: 1,
+                                ease: "power1.inOut",
+                                scrollTrigger: {
+                                    trigger: card,
+                                    containerAnimation: scrollTween,
+                                    start: "left center",
+                                    end: "center center",
+                                    scrub: true,
+                                },
+                            }
+                        );
+                    });
+                },
+                "(max-width: 768px)": function () {
+                    // Mobile Cleanup
+                    gsap.set(workTrack, { x: 0 });
+                },
+            });
+        }
+
+        // 8. DOCK MAGNIFICATION
+        const dock = document.getElementById("dock");
+        if (dock) {
+            const dIcons = gsap.utils.toArray(".dock-icon");
+            const baseSz = 44, maxSz = 72, maxDist = 80;
+            dock.addEventListener("mousemove", (e) => {
+                if (window.innerWidth < 1024) return;
+                const rect = dock.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                if(mx < 0 || mx > rect.width) return; // Fix boundary check
+
+                dIcons.forEach((icon) => {
+                    const iRect = icon.getBoundingClientRect();
+                    const ix = iRect.left - rect.left + iRect.width / 2;
+                    const dist = Math.abs(mx - ix);
+                    const size = dist < maxDist
+                        ? baseSz + (maxSz - baseSz) * (1 - dist / maxDist)
+                        : baseSz;
+                    gsap.to(icon, { width: size, height: size, duration: 0.2, ease: "power2.out" });
+                });
+            });
+            dock.addEventListener("mouseleave", () => {
+                gsap.to(dIcons, { width: baseSz, height: baseSz, duration: 0.2, ease: "power2.out" });
+            });
+        }
+
+        // 9. TYPEWRITER SLIDER
+        (function () {
+            const slides = document.querySelectorAll(".testimonial-slide");
+            const nextBtn = document.getElementById("slider-next");
+            const prevBtn = document.getElementById("slider-prev");
+            let currentSlide = 0, slideInterval, typeWriterTimeout;
+
+            function typeWriter(text, element, speed = 30) {
+                let i = 0;
+                element.innerHTML = "";
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        typeWriterTimeout = setTimeout(type, speed);
+                    }
+                }
+                type();
+            }
+            function showSlide(n) {
+                clearTimeout(typeWriterTimeout);
+                slides.forEach((s) => s.classList.remove("active"));
+                currentSlide = (n + slides.length) % slides.length;
+                const active = slides[currentSlide];
+                active.classList.add("active");
+                const txt = active.getAttribute("data-quote");
+                const area = active.querySelector(".quote-text-area");
+                if (txt && area) typeWriter(txt, area);
+            }
+            function startSlideShow() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+            }
+
+            if (nextBtn && prevBtn) {
+                nextBtn.addEventListener("click", () => {
+                    showSlide(currentSlide + 1);
+                    startSlideShow();
+                });
+                prevBtn.addEventListener("click", () => {
+                    showSlide(currentSlide - 1);
+                    startSlideShow();
+                });
+            }
+            if(slides.length > 0) {
+                showSlide(0);
+                startSlideShow();
+            }
+        })();
+    } // END initSite()
+  
+    // =================================================================
+    // PART C: EXECUTION
+    // =================================================================
+    const masterTl = gsap.timeline();
+    
+    // 1. Run Loader
+    // 2. When Loader finishes, Run initSite()
+    masterTl
+        .add(loaderAnimation())
+        .add(() => {
+            initSite();
+        });
+  
+});
+    </script>
+  </body>
+</html>

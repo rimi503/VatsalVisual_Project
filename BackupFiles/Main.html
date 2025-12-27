@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>VATSAL — Multimedia & Technology Company</title>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="#home" class="brand"
+        ><img src="Images/vatsal.png" alt="Vatsal Logo" class="brand-logo"
+      /></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#clients">Our Clients</a></li>
+        <!-- <li><a href="#contact" class="nav-contact-btn">Contact</a></li> -->
+      </ul>
+      <button class="nav-toggle">
+        <div class="nav-toggle-icon">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </nav>
+
+    <main id="home" class="hero">
+      <img
+        src="Images/Globe2.webp"
+        alt="Globe"
+        class="page1-globe"
+        onerror="this.src='https://placehold.co/1920x1080/0a0a0a/0a0a0a?text='"
+      />
+      <img
+        src="Images/vatsal.png"
+        alt="Vatsal"
+        class="name-image vatsal-logo gsap-reveal-hero"
+        onerror="this.src='https://placehold.co/600x150/FFFFFF/000000?text=VATSAL'"
+      />
+      <h2 class="hero-subtitle gsap-reveal-hero">
+        A MULTIMEDIA & TECHNOLOGY COMPANY
+      </h2>
+      <a class="scroll-down-btn gsap-reveal-hero" href="#about">Scroll Down</a>
+    </main>
+
+    <section id="about" class="page">
+      <div class="about-container">
+        <div class="about-text-left">
+          <div class="about-title-wrapper">
+            <h1 class="about-title gsap-reveal">
+              About<br />Vatsal<br />Visuals
+            </h1>
+          </div>
+          <p class="intro gsap-reveal">
+            At Vatsal Visuals, we turn imagination into impact. Founded by
+            Vatsal Shah, our creative studio brings stories to life through
+            visual storytelling, animation, and cinematic production.
+          </p>
+          <p class="intro gsap-reveal">
+            From VFX and video editing to 2D/3D animation, photography, graphic
+            design, and social media content creation, we craft visuals that
+            connect, engage, and inspire.
+          </p>
+          <div class="motto-card gsap-reveal">
+            <strong>Our Motto:</strong>
+            <div class="motto-quote">"Your Vision, Our Creation."</div>
+          </div>
+        </div>
+        <div class="about-character">
+          <img
+            src="Images/character5.1.webp"
+            alt="Filmmaker character"
+            class="center-character gsap-reveal"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/600x900/1a1a2e/9d4edd?text=Character'"
+          />
+        </div>
+        <div class="about-text-right">
+          <p class="pre-heading gsap-reveal">
+            We believe in the transformative power of design. What really
+            fascinated us about visual effects was its direct influence on
+            people.
+          </p>
+          <h4 class="about-pre-title gsap-reveal">OUR FOCUS</h4>
+          <h2 class="services-list-heading gsap-reveal">
+            VISUAL EFFECTS<br />ANIMATION<br />MOTION GRAPHICS<br />BRAND
+            CREATION
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="page">
+      <div class="work-title-overlay">
+        <h2 class="gsap-reveal">Our <span>Work</span></h2>
+        <p class="muted gsap-reveal">Scroll to explore our films</p>
+      </div>
+
+      <div class="work-filter">
+        <button class="filter-toggle-btn" type="button">
+          Filter by Category <span class="icon">▾</span>
+        </button>
+        <div class="filter-menu">
+          <button type="button" data-category="all" class="active">All</button>
+          <button type="button" data-category="fmcg">FMCG</button>
+          <button type="button" data-category="production">Production</button>
+          <button type="button" data-category="religious">Religious</button>
+          <button type="button" data-category="brands">Brands</button>
+        </div>
+      </div>
+
+      <div class="work-horizontal-track" id="work-track">
+        <div class="work-spacer"></div>
+        <div class="film-card" data-category="production">
+          <img
+            src="Images/Poster/pravas.webp"
+            alt="Pravas"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=Pravas'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>Pravas</h3>
+            <div class="film-card-info-meta">
+              <span>Family Drama</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="production">
+          <img
+            src="Images/Poster/poster2.webp"
+            alt="Karma Wallet"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=Karma'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>કર્મ Wallet</h3>
+            <div class="film-card-info-meta">
+              <span>Drama-Thriller</span><span>•</span><span>2024</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="production">
+          <img
+            src="Images/Poster/poster3.1.webp"
+            alt="It's Just 20RS"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=20RS'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>It's Just 20RS</h3>
+            <div class="film-card-info-meta">
+              <span>Social Drama</span><span>•</span><span>2024</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="fmcg">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+4"
+            alt="Project 4"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>Upcoming Project</h3>
+            <div class="film-card-info-meta">
+              <span>Mystery</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="fmcg">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+5"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="fmcg">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+6"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="religious">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+7"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="religious">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+8"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="religious">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+9"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="brands">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+10"
+            alt="Project 10"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="brands">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+11"
+            alt="Project 11"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="brands">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+12"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="production">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+13"
+            alt="Project 13"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="work-spacer"></div>
+      </div>
+    </section>
+
+    <section id="clients" class="page">
+      <img
+        src="Images/ClientPageBg.avif"
+        alt=""
+        class="client-bg-image"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      />
+      <div class="clients-wrapper">
+        <h2 class="clients-title gsap-reveal">CLIENTS' SPEAK</h2>
+
+        <div class="testimonial-glass-card gsap-reveal">
+          <div class="testimonial-slider-container">
+            <button class="slider-arrow prev" id="slider-prev">&#10094;</button>
+            <div class="testimonial-slider">
+              <div
+                class="testimonial-slide active"
+                data-quote="A dependable partner. They tick all the right boxes... good quality, on time, competitive price."
+              >
+                <div class="quote-text-area"></div>
+                <div class="author-info">
+                  <img
+                    src="Images/Client1.webp"
+                    alt="Jay Pandaya"
+                    class="testimonial-author-img"
+                  />
+                  <div>
+                    <h4 class="testimonial-author-name">Jay Pandaya</h4>
+                    <p class="testimonial-author-company">
+                      Gujarati Actor & Producer | Scorewiin Productions
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="testimonial-slide"
+                data-quote="The creativity and technical skill are unmatched. They transformed our vision into a stunning reality."
+              >
+                <div class="quote-text-area"></div>
+                <div class="author-info">
+                  <img
+                    src="https://placehold.co/100x100/EEEEEE/000000?text=R"
+                    alt="Rohan"
+                    class="testimonial-author-img"
+                  />
+                  <div>
+                    <h4 class="testimonial-author-name">Rohan Gupta</h4>
+                    <p class="testimonial-author-company">
+                      Marketing Head - ZeeTV
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="testimonial-slide"
+                data-quote="Fast, reliable, and incredibly talented. The final product exceeded all our expectations."
+              >
+                <div class="quote-text-area"></div>
+                <div class="author-info">
+                  <img
+                    src="https://placehold.co/100x100/DDDDDD/000000?text=P"
+                    alt="Priya"
+                    class="testimonial-author-img"
+                  />
+                  <div>
+                    <h4 class="testimonial-author-name">Priya Sharma</h4>
+                    <p class="testimonial-author-company">Founder - Percept</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="slider-arrow next" id="slider-next">&#10095;</button>
+          </div>
+        </div>
+
+        <h2 class="clients-title gsap-reveal" style="margin-top: 4rem">
+          OUR CLIENTS
+        </h2>
+        <div class="client-logo-grid gsap-reveal">
+          <div class="logo-item">
+            <img
+              src="Images/Logos/01.webp"
+              alt="Client 1"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/02.webp"
+              alt="Client 2"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/03.webp"
+              alt="Client 3"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/04.webp"
+              alt="Client 4"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/05.webp"
+              alt="Client 5"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/06.webp"
+              alt="Client 6"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/07.webp"
+              alt="Client 7"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/08.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/09.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/10.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/10.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/11.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/12.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/13.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/14.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="contact-wrapper">
+        <div class="contact-left-col">
+          <a href="#home" class="brand"
+            ><img
+              src="Images/vatsal.png"
+              alt="Vatsal Logo"
+              class="brand-logo"
+              onerror="this.style.display='none';this.parentElement.innerHTML='VATSAL'"
+          /></a>
+          <div class="dock-container gsap-reveal">
+            <div class="dock" id="dock">
+              <a href="#" class="dock-icon" aria-label="Facebook"
+                ><img
+                  src="facebook_3536394.png"
+                  alt=""
+                  onerror="this.src='https://placehold.co/30x30?text=F'"
+              /></a>
+              <a href="#" class="dock-icon" aria-label="Instagram"
+                ><img
+                  src="instagram_4923005.png"
+                  alt=""
+                  onerror="this.src='https://placehold.co/30x30?text=I'"
+              /></a>
+              <a href="#" class="dock-icon" aria-label="YouTube"
+                ><img
+                  src="youtube_3128307.png"
+                  alt=""
+                  onerror="this.src='https://placehold.co/30x30?text=Y'"
+              /></a>
+            </div>
+          </div>
+          <div class="address-cards-grid gsap-reveal">
+            <div class="address-card">
+              <h4>Ahmedabad</h4>
+              <p>Navarangpur, Ahmedabad</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right-col">
+          <h2 class="footer-form-title gsap-reveal">Have a question?</h2>
+          <form id="footer-contact-form" class="footer-form gsap-reveal">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Name</label><input name="name" type="text" required />
+              </div>
+              <div class="form-group">
+                <label>Email</label><input name="email" type="email" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone</label><input name="phone" type="tel" />
+            </div>
+            <div class="form-group">
+              <label>Message</label
+              ><textarea name="message" rows="5" required></textarea>
+            </div>
+            <div class="submit-row">
+              <button type="submit" class="btn btn-submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>

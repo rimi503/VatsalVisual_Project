@@ -1,0 +1,3293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>VATSAL — Multimedia & Technology Company</title>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+      /* At the top of your CSS file */
+      /* --- PRELOADER CSS --- */
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: #05020a; /* Matches your body bg */
+        z-index: 9999; /* Above navbar and everything */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .loader-content {
+        text-align: center;
+        width: 300px;
+        position: relative;
+        overflow: hidden; /* Masks the number sliding out */
+      }
+
+      .count {
+        font-family: "Quantum", sans-serif; /* Using your custom font */
+        font-size: 8rem;
+        color: #fff;
+        font-weight: normal;
+        margin: 0;
+        line-height: 1;
+        background: linear-gradient(
+          135deg,
+          #ff00cc,
+          #333399
+        ); /* Your theme gradient */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .loader-bar {
+        width: 100%;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        margin-top: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .loader-progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0%; /* Starts at 0 */
+        height: 100%;
+        background: #d946ef; /* Your accent color */
+      }
+
+      /* Mobile Adjustments */
+      @media (max-width: 768px) {
+        .count {
+          font-size: 4rem;
+        }
+        .loader-content {
+          width: 80%;
+        }
+      }
+      @font-face {
+        font-family: "Quantum";
+        /* Make sure this path matches exactly where you put the file */
+        src: url("./Font/Quantumregular-MVmXr.otf") format("opentype");
+        /* If your file is .ttf, use: url('./fonts/Quantum.ttf') format('truetype'); */
+        font-weight: normal;
+        font-style: normal;
+      }
+      /* === THEME VARIABLES === */
+      :root {
+        --foreground: 0 0% 98%;
+        --card: 260 50% 12%;
+        --card-foreground: 0 0% 98%;
+        --accent: 320 80% 55%;
+        --accent-foreground: 0 0% 100%;
+        --muted-foreground: 240 10% 75%;
+        --border: 260 30% 25%;
+        --input: 260 30% 25%;
+        --radius: 0.75rem;
+        --gradient-accent: linear-gradient(135deg, #ff00cc, #333399);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* --- GLOBAL OVERFLOW FIX --- */
+      html,
+      body {
+        scroll-behavior: auto;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+        position: relative;
+      }
+
+      body {
+        color: hsl(var(--foreground));
+        -webkit-font-smoothing: antialiased;
+        margin: 0;
+        padding: 0;
+        background-color: #05020a;
+        background-image: radial-gradient(
+            white,
+            rgba(255, 255, 255, 0.2) 2px,
+            transparent 3px
+          ),
+          radial-gradient(white, rgba(255, 255, 255, 0.15) 1px, transparent 2px),
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(200, 0, 100, 0.25) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 5% 40%,
+            rgba(0, 200, 180, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 80%,
+            rgba(60, 20, 180, 0.3) 0%,
+            transparent 60%
+          );
+        background-size: 550px 550px, 350px 350px, 100% 100%, 100% 100%,
+          100% 100%;
+        background-position: 0 0, 40px 60px, 0 0, 0 0, 0 0;
+        background-attachment: fixed;
+        background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+      }
+
+      section.page {
+        background: transparent !important;
+        min-height: 100vh;
+        position: relative;
+        display: block;
+        padding: 6rem 1.5rem;
+      }
+
+      /* SPECIAL CONTACT SECTION */
+      #contact.page {
+        min-height: 80vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        position: fixed;
+        top: 20px; /* Adjusted: Push down from top */
+        left: 50%;
+        transform: translateX(-50%); /* Centered horizontally */
+
+        width: 90%; /* Constrain width on desktop/tablet */
+        max-width: 1000px; /* Max width for floating effect */
+
+        z-index: 120;
+
+        /* Rounding and Glass effect */
+        border-radius: 50px;
+        background: rgba(15, 15, 25, 0.2); /* Semi-transparent background */
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+
+        /* Content layout */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 30px; /* Adjusted Padding */
+        transition: all 0.4s ease;
+      }
+      .navbar.scrolled {
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .navbar.navbar-hidden {
+        transform: translate(-50%, -150%);
+      }
+      .brand {
+        color: hsl(var(--foreground));
+        font-weight: 700;
+        font-size: 1.5rem;
+        text-decoration: none;
+        z-index: 130;
+      }
+      .brand-logo {
+        height: 30px;
+        width: auto;
+      }
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        list-style: none;
+        align-items: center;
+      }
+      .nav-links a {
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 99px;
+        font-size: 0.9rem;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--gradient-accent);
+        transform: translateX(-50%);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 80%;
+      }
+      .nav-links a.nav-contact-btn {
+        background: var(--gradient-accent);
+        color: hsl(var(--accent-foreground));
+        font-weight: 700;
+        padding: 8px 20px;
+        box-shadow: 0 4px 15px hsla(280, 80%, 60%, 0.3);
+      }
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 130;
+      }
+      .nav-toggle-icon span {
+        display: block;
+        width: 30px;
+        height: 3px;
+        background: white;
+        margin: 5px 0;
+        transition: 0.3s;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .page1-globe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        object-fit: cover;
+        z-index: -1;
+        opacity: 0.6;
+        mask-image: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 1) 40%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 1) 40%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        pointer-events: none;
+      }
+      .name-image {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 48vw;
+        width: min(500px, 40vw);
+        pointer-events: none;
+        z-index: 50;
+        filter: brightness(0) invert(1)
+          drop-shadow(0 0 40px rgba(255, 255, 255, 0.3));
+        opacity: 0.95;
+      }
+      .model {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        z-index: 60;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        pointer-events: none;
+        /* animation: float 3s ease-in-out infinite; */
+      }
+      @keyframes float {
+        0%,
+        100% {
+          margin-top: 0;
+        }
+        50% {
+          margin-top: -10px;
+        }
+      }
+      .hero-subtitle {
+        position: absolute;
+        top: 68%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: hsl(var(--foreground));
+        font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        z-index: 20;
+        text-align: center;
+        white-space: nowrap;
+        width: 90%;
+      }
+      .scroll-down-btn {
+        position: absolute;
+        bottom: 3vh;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.6;
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+      }
+
+      /* ABOUT */
+      /* ANIMATION CLASS */
+      .gsap-reveal {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      .about-container {
+        display: grid;
+        grid-template-columns: 1fr minmax(360px, 520px) 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        width: min(1400px, 94%);
+        margin: 0 auto;
+        color: hsl(var(--foreground));
+      }
+      .about-text-left {
+        padding-right: 1rem;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .about-title-wrapper {
+        width: 100%;
+      }
+
+      /* --- TEXT REVEAL & SPACING FIX --- */
+      .text-mask-container {
+        overflow: hidden;
+        display: block;
+        position: relative;
+        /* Fix for cut-off text: Don't restrict line-height too much here */
+        /* padding-bottom: 5px;  */
+      }
+
+      .text-mask-container h1,
+      .text-mask-container h2,
+      .text-mask-container h4,
+      .text-mask-container p {
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Paragraph specific spacing */
+      .intro-wrapper {
+        margin-top: 1rem;
+      }
+
+      /* Ensure the animation element is block */
+      .text-reveal-item {
+        display: block;
+        will-change: transform;
+      }
+
+      .about-title {
+        white-space: normal; /* Allows Vatsal Visuals to wrap if screen is too tiny */
+        font-size: clamp(3.5rem, 5vw, 5.5rem);
+        font-weight: 900;
+        line-height: 1;
+        text-align: left;
+        color: #d946ef;
+        background-image: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+      .intro {
+        /* margin-top: 10px; */
+        display: block;
+        line-height: 1.6;
+        color: hsl(var(--foreground));
+        max-width: 45ch;
+        opacity: 0.9;
+        text-align: left;
+        font-size: 1.05rem;
+      }
+      .intro-line {
+        margin-bottom: 0.75rem;
+      }
+      .motto-card {
+        margin-top: 1.5rem;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 0, 150, 0.04),
+          rgba(0, 0, 0, 0.12)
+        );
+        border: 1px solid hsla(320, 80%, 55%, 0.18);
+        padding: 1.8rem;
+        border-radius: 14px;
+        max-width: 900px;
+        width: 100%;
+      }
+      .motto-quote {
+        margin-top: 0.6rem;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: hsl(var(--accent));
+      }
+      .about-character {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+      }
+
+      /* --- DEFAULT (DESKTOP) CHARACTER SIZE --- */
+      .center-character {
+        height: 80vh;
+        max-height: 820px;
+        margin-left: 10vw;
+        width: auto;
+        object-fit: contain;
+        object-position: center bottom;
+        border-radius: 2px;
+        transition: transform 0.35s ease;
+      }
+      .center-character:hover {
+        transform: translateY(-6px) scale(1.02);
+      }
+
+      .about-text-right {
+        padding-left: 1rem;
+        text-align: left;
+      }
+      .about-pre-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.8rem;
+      }
+      .services-list-heading {
+        font-size: 1.6rem;
+        font-weight: 900;
+        line-height: 1.5;
+        margin-bottom: 1.2rem;
+      }
+      .post-heading {
+        font-size: 1rem;
+        opacity: 0.85;
+        line-height: 1.8;
+      }
+
+      /* WORK */
+      .work-title-overlay {
+        position: absolute;
+        top: 2rem;
+        left: 3rem;
+        z-index: 100;
+      }
+      .work-title-overlay h2 {
+        font-size: clamp(3rem, 6vw, 5rem);
+        font-weight: 900;
+        color: hsl(var(--foreground));
+        margin-bottom: 0.5rem;
+      }
+      .work-title-overlay p {
+        font-size: 1.125rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      /* --- FILTER BUTTON STYLES --- */
+      .work-filter {
+        position: absolute;
+        top: 6rem;
+        right: 3rem;
+        z-index: 150;
+      }
+      .filter-toggle-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 99px;
+        cursor: pointer;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+      .filter-toggle-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .filter-menu {
+        position: absolute;
+        top: 110%;
+        right: 0;
+        background: #0f0f1a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px;
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 180px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      .filter-menu.open {
+        display: flex;
+      }
+      .filter-menu button {
+        background: transparent;
+        border: none;
+        color: #aaa;
+        padding: 8px 12px;
+        text-align: left;
+        cursor: pointer;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .filter-menu button:hover,
+      .filter-menu button.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .work-horizontal-track {
+        position: absolute;
+        top: 5%;
+        left: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 0 6vw;
+        width: max-content;
+        will-change: transform;
+      }
+      .work-spacer {
+        width: 35vw;
+        flex-shrink: 0;
+        min-width: 80px;
+      }
+      .work-spacer:first-child {
+        width: 6vw;
+        min-width: 60px;
+      }
+      .film-card {
+        /* 1. Base Layout */
+        position: relative !important;
+        width: min(340px, 34vw);
+        height: min(480px, 68vh);
+        flex-shrink: 0;
+        border-radius: 16px;
+        margin-bottom: 0;
+
+        /* 2. Essential for Border Effect */
+        /* background: #000 !important; Black background base */
+        overflow: hidden !important; /* Clips the spinning giant gradient */
+        z-index: 1; /* Establishes stacking context */
+        border: none !important; /* Remove old borders */
+        box-shadow: none !important;
+
+        /* 3. Interaction */
+        cursor: pointer;
+        transform: translateZ(0); /* Hardware acceleration */
+        will-change: transform;
+
+        /* 4. Color Variable (Electric Purple) */
+        --accent: #7f00ff;
+      }
+
+      /* --- LAYER 1: THE SPINNING GLOW (Bottom) --- */
+      .film-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        z-index: -2;
+
+        /* 1. Use this gradient (It has a soft purple trail so it's never 100% invisible) */
+        background: conic-gradient(
+          transparent 20%,
+          #4800ff 40%,
+          /* Bright Purple Peak */ transparent 60%
+        );
+
+        animation: rotate-border 4s linear infinite;
+      }
+
+      /* --- STOP & GLOW ON HOVER --- */
+      .film-card:hover::before {
+        /* 2. This FREEZES the beam where it is */
+        animation-play-state: paused;
+      }
+
+      /* --- LAYER 2: THE MASK (Middle) --- */
+      /* This covers the center of the glow, creating the "border" line */
+      .film-card::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        /* This determines border thickness (4px) */
+        inset: 4px;
+        background: #05020a; /* Must match your site background color */
+        border-radius: 12px; /* Slightly smaller radius than card */
+      }
+
+      /* --- LAYER 3: THE IMAGE (Top) --- */
+      .film-card img {
+        position: absolute;
+        z-index: 2;
+        /* Must match the mask inset so it sits inside the border */
+        inset: 4px;
+        width: calc(100% - 8px);
+        height: calc(100% - 8px);
+        border-radius: 12px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        filter: brightness(0.9);
+      }
+
+      .film-card:hover img {
+        /* transform: scale(1.05); */
+        filter: brightness(1);
+      }
+
+      /* --- CONTENT OVERLAYS --- */
+      .film-card-overlay {
+        position: absolute;
+        inset: 4px; /* Match inner size */
+        border-radius: 12px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        z-index: 3;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .film-card-info {
+        position: absolute;
+        bottom: 4px;
+        left: 4px;
+        width: calc(100% - 8px);
+        padding: 1.5rem;
+        z-index: 10;
+      }
+
+      .film-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.5rem;
+      }
+
+      /* --- ANIMATION KEYFRAMES --- */
+      @keyframes rotate-border {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .film-card:hover .film-card-overlay {
+        opacity: 0.92;
+      }
+      .film-card-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.25rem;
+        transform: translateY(18px);
+        opacity: 0;
+        transition: all 0.35s;
+        z-index: 5;
+      }
+      .film-card:hover .film-card-info {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .film-card-info h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: hsl(var(--foreground));
+        margin-bottom: 0.5rem;
+      }
+      .film-card-info-meta {
+        display: flex;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.8rem;
+      }
+      .film-card-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.2rem;
+      }
+      .film-card-buttons button {
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .film-card-buttons .btn-primary {
+        background: #ffffff;
+        color: #000000;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      }
+      .film-card-buttons .btn-primary:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+        background: #fff;
+      }
+      .film-card-buttons .btn-primary::before {
+        content: "▶";
+        font-size: 0.7rem;
+        margin-top: 1px;
+      }
+      .film-card-buttons .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .film-card-buttons .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: #ffffff;
+        transform: translateY(-3px);
+      }
+
+      /* CLIENTS SECTION */
+      #clients.page {
+        display: block;
+        padding: 6rem 0;
+      }
+      .clients-wrapper {
+        width: min(1200px, 90%);
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .client-bg-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        opacity: 0.3;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          black 20%,
+          black 80%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          black 20%,
+          black 80%,
+          transparent 100%
+        );
+      }
+
+      .clients-title {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: linear-gradient(to right, #ffffff, #a5b4fc);
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 5rem;
+        display: block;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* TESTIMONIALS */
+      .testimonial-glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        border-radius: 24px;
+        padding: 4rem 2rem;
+        width: min(900px, 92%);
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 6rem;
+      }
+      .testimonial-glass-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+        animation: shine 6s infinite;
+      }
+      @keyframes shine {
+        0% {
+          left: -100%;
+        }
+        20% {
+          left: 100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+      .testimonial-slider-container {
+        position: relative;
+        max-width: 700px;
+        margin: 0 auto;
+        min-height: 280px;
+      }
+      .testimonial-slide {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .testimonial-slide.active {
+        display: flex;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .quote-text-area {
+        font-size: clamp(1.2rem, 3vw, 2rem);
+        font-weight: 600;
+        line-height: 1.4;
+        color: hsl(var(--foreground));
+        min-height: 3em;
+      }
+      .quote-text-area::after {
+        content: "|";
+        animation: blink 1s infinite;
+        color: hsl(var(--accent));
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-align: left;
+        margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px 20px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .testimonial-author-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .testimonial-author-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+      }
+      .testimonial-author-company {
+        font-size: 0.8rem;
+        color: hsl(var(--muted-foreground));
+        margin: 0;
+      }
+      .slider-arrow {
+        position: absolute;
+        top: 40%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: grid;
+        place-items: center;
+        z-index: 10;
+      }
+      .slider-arrow:hover {
+        background: hsl(var(--accent));
+        border-color: hsl(var(--accent));
+        box-shadow: 0 0 15px hsla(320, 80%, 55%, 0.5);
+      }
+      .slider-arrow.prev {
+        left: -60px;
+      }
+      .slider-arrow.next {
+        right: -60px;
+      }
+
+      /* CLIENT LOGO GRID */
+      .client-logo-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4rem 2rem;
+        align-items: center;
+        justify-items: center;
+        padding: 0;
+      }
+      .logo-item {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .logo-item img {
+        max-width: 100px;
+        height: auto;
+        object-fit: contain;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+      .logo-item img:hover {
+        opacity: 1;
+        transform: scale(1.15);
+        filter: grayscale(0%) brightness(100%)
+          drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+      }
+
+        /* ============================
+         NEW BTS SECTION (PREMIUM)
+         ============================ */
+      .bts-section {
+        position: relative;
+        background: radial-gradient(circle at top, rgba(148, 27, 255, 0.25), transparent 55%),
+          #05020a;
+        overflow: hidden;
+      }
+
+      .bts-inner {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+        padding: 6rem 0 5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+      }
+
+      .bts-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .bts-tag {
+        font-size: 0.8rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.75rem;
+      }
+
+      .bts-heading {
+        font-size: clamp(2.6rem, 4vw, 3.4rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #f9fafb, #c4b5fd);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .bts-copy {
+        max-width: 32rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .bts-hero-video-wrap {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+        isolation: isolate;
+      }
+
+      .bts-hero-video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 360px;
+        object-fit: cover;
+        filter: saturate(1.3) contrast(1.1);
+        transform-origin: center;
+      }
+
+      .bts-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(217, 70, 239, 0.25), transparent 55%),
+          linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 45%);
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+      }
+
+      /* GRID OF BREAKDOWNS */
+      .bts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
+      }
+
+      .bts-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .bts-image-wrap {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
+      }
+
+      .bts-before-img,
+      .bts-after-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 260px;
+        object-fit: cover;
+      }
+
+      .bts-after-mask {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 55% 0 0); /* start state – GSAP se animate hoga */
+      }
+
+      .bts-image-wrap::before {
+        content: "RAW";
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(248, 250, 252, 0.55);
+        z-index: 2;
+      }
+
+      .bts-image-wrap::after {
+        content: "FINAL";
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(248, 250, 252, 0.9);
+        z-index: 2;
+      }
+
+      .bts-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .bts-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .bts-caption {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: hsl(var(--foreground));
+        opacity: 0.9;
+      }
+
+      /* BOTTOM STATS + CTA */
+      .bts-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.35);
+        padding-top: 2.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .bts-stats {
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+      }
+
+      .bts-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .bts-stat-number {
+        font-size: 1.6rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .bts-stat-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .bts-cta-block {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .bts-cta-text {
+        font-size: 0.9rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .bts-cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(248, 250, 252, 0.2);
+        background-image: var(--gradient-accent);
+        color: hsl(var(--accent-foreground));
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(126, 34, 206, 0.6);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bts-cta-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.4),
+          transparent 40%,
+          transparent 60%,
+          rgba(255, 255, 255, 0.4)
+        );
+        transform: translateX(-120%);
+        transition: transform 0.6s ease;
+        mix-blend-mode: screen;
+      }
+
+      .bts-cta-button:hover::after {
+        transform: translateX(120%);
+      }
+
+      .bts-cta-button:hover {
+        transform: translateY(-1px);
+      }
+      /* =========================================
+         RESPONSIVE MEDIA QUERIES
+         ========================================= */
+
+      /* 1. TABLET / SMALL LAPTOP (1024px) */
+      @media (max-width: 1024px) {
+        #bts.page {
+          height: auto;
+          overflow-y: auto;
+          display: block;
+          padding: 4rem 0;
+        }
+        .split-layout {
+          flex-direction: column-reverse;
+        }
+        .left-col {
+          width: 100%;
+          padding: 2rem;
+        }
+        .right-col {
+          width: 100%;
+          padding: 4rem 0;
+          height: 500px;
+          border: none;
+        }
+        .name {
+          font-size: 2.5rem;
+        }
+        .hover-video-cursor {
+          display: none;
+        } /* Disable on mobile */
+        .kinetic-item:hover .name {
+          color: #d946ef;
+          -webkit-text-stroke: 0;
+        } /* Simple hover on mobile */
+
+        .monitor-wrapper {
+          margin-bottom: 2rem;
+        }
+        .gallery-3d-section {
+          perspective: none; /* Disable 3D depth */
+          height: auto;
+          padding-bottom: 2rem;
+        }
+
+        .scene-3d {
+          height: auto;
+          display: block; /* Normal Block flow */
+          padding: 0 1rem;
+        }
+
+        .grid-3d {
+          width: 100%;
+          height: auto;
+          transform: none !important; /* Disable Tilt Script */
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+          align-items: center;
+        }
+
+        .grid-item {
+          position: relative; /* No more absolute */
+          top: auto !important;
+          left: auto !important;
+          right: auto !important;
+          bottom: auto !important;
+          transform: none !important; /* Reset 3D transforms */
+          width: 100%;
+          max-width: 400px; /* Limit width */
+          height: auto;
+          aspect-ratio: 16/9; /* Video ratio */
+          z-index: 1 !important;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Center item styling reset for mobile */
+        .grid-item:nth-child(3) {
+          width: 100%;
+          height: auto;
+          transform: none !important;
+        }
+
+        /* Mobile Hover Effects */
+        .grid-item:active {
+          transform: scale(0.98) !important;
+        }
+
+        /* Always show title on mobile or keep hover logic if tap works */
+        .item-overlay {
+          transform: translateY(0);
+          padding: 1rem;
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        }
+        .item-overlay h3 {
+          font-size: 1rem;
+        }
+        .about-text-left {
+          align-items: center;
+          text-align: center;
+          padding-right: 0;
+        }
+        .about-title {
+          text-align: center;
+        }
+        .intro {
+          text-align: center;
+          margin: 0 auto 1.25rem auto;
+        }
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .about-container {
+          grid-template-columns: 1fr;
+          grid-auto-rows: auto;
+          text-align: center;
+        }
+
+        /* Fix Work Section on Tablet/Mobile */
+        #work {
+          height: auto !important;
+        }
+        .work-horizontal-track {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+          height: auto;
+          position: relative;
+          top: 0;
+          justify-items: center;
+          padding: 4rem 2rem;
+          width: 100%;
+          transform: none !important; /* Disable horizontal transform */
+        }
+        .work-title-overlay {
+          position: relative;
+          top: 0;
+          left: 0;
+          padding: 0 2rem;
+          text-align: center;
+        }
+        .film-card {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 2/3;
+          opacity: 1 !important;
+          transform: none !important;
+          margin-bottom: 2rem;
+        }
+        .film-card-info {
+          opacity: 1;
+          transform: translateY(0);
+          background: linear-gradient(to top, black, transparent);
+        }
+        .work-spacer {
+          display: none;
+        }
+        .client-logo-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* 2. MOBILE (768px) */
+      @media (max-width: 768px) {
+        .scene-3d {
+          height: 400px;
+        }
+        .grid-3d {
+          width: 90vw;
+        }
+        .grid-item {
+          width: 140px;
+          height: 200px;
+        }
+        .grid-item:nth-child(3) {
+          width: 180px;
+          height: 260px;
+        }
+        /* --- THIS FIXES THE HUGE GAPS --- */
+        section.page {
+          min-height: auto !important; /* Don't force full height on mobile */
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important; /* Reduced padding */
+        }
+
+        /* Pull sections up slightly as requested (negative margin) */
+        section.page:not(#home) {
+          margin-top: -50px;
+        }
+
+        /* --- NAVBAR MOBILE FIX --- */
+        .navbar {
+          width: 100%;
+          max-width: 100vw; /* Ensure navbar doesn't stretch */
+          padding: 15px 20px; /* Slightly tighter padding */
+          box-sizing: border-box;
+        }
+        .nav-toggle {
+          display: block; /* Show toggle on mobile */
+          margin-right: 0; /* Ensure it's on the right */
+        }
+        .nav-links {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          background: rgba(5, 2, 10, 0.95);
+          backdrop-filter: blur(20px);
+          flex-direction: column;
+          justify-content: center;
+          transform: translateX(100%);
+          transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+          z-index: 200;
+        }
+        .nav-links a {
+          font-size: 1.5rem;
+        }
+
+        /* JS Toggles this class */
+        body.nav-open .nav-links {
+          transform: translateX(0);
+        }
+        body.nav-open .nav-toggle-icon span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+        body.nav-open .nav-toggle-icon span:nth-child(2) {
+          opacity: 0;
+        }
+        body.nav-open .nav-toggle-icon span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ABOUT SECTION FIX FOR MOBILE */
+        .about-container {
+          display: flex !important;
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+          padding: 2rem 1rem;
+          gap: 0 !important;
+        }
+
+        .about-character {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          /* Pull text closer to image */
+          margin-bottom: -30px;
+          z-index: 1;
+        }
+
+        /* YOUR FIX for Image (as requested) */
+        .center-character {
+          height: 50vh !important; /* Big size on mobile */
+          object-fit: contain !important;
+          display: block;
+          margin: 0 auto !important; /* Centering fix */
+          transform: none !important;
+          margin-left: 25.9vw !important;
+        }
+
+        .about-text-left,
+        .about-text-right {
+          text-align: center;
+          width: 100%;
+          z-index: 2;
+          position: relative;
+        }
+        .about-text-right {
+          margin-top: 5vh;
+        }
+        .about-pre-title {
+          margin-top: 2.5vh;
+        }
+
+        .about-title {
+          font-size: 2.8rem !important;
+          line-height: 1.1;
+          text-align: center;
+          width: 100%;
+        }
+
+        /* --- WORK SECTION SWIPE SCROLL FIX --- */
+        /* We force normal vertical flow but horizontal scroll inside */
+        #work {
+          height: auto !important;
+          display: block !important;
+          position: relative;
+          padding: 2rem 0 !important;
+        }
+
+        .work-horizontal-track {
+          display: flex !important; /* Flex row forces items side-by-side */
+          overflow-x: scroll !important; /* Enables horizontal scrolling */
+          gap: 1.5rem;
+          padding: 0 1.5rem;
+          width: 100%;
+
+          /* Standard Scroll Snap */
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+
+          /* Positioning reset - CRITICAL for native scroll */
+          position: relative !important;
+          left: auto !important;
+          top: auto !important;
+          height: auto !important;
+          transform: none !important; /* Disable GSAP transform */
+        }
+
+        /* Hide Scrollbar */
+        .work-horizontal-track::-webkit-scrollbar {
+          display: none;
+        }
+
+        .film-card {
+          width: 80vw !important;
+          height: 60vh !important;
+          flex-shrink: 0;
+          scroll-snap-align: center; /* Snaps nicely */
+          margin-bottom: 0 !important;
+          opacity: 1 !important;
+          transform: none !important; /* Ensure card isn't scaled down */
+        }
+
+        .film-card-info {
+          opacity: 1 !important;
+          transform: translateY(0) !important;
+          background: linear-gradient(to top, black, transparent);
+        }
+
+        .work-title-overlay {
+          position: relative;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100%;
+          text-align: center;
+          padding: 0 20px;
+          margin-bottom: 20px;
+        }
+
+        .work-spacer {
+          display: none !important;
+        }
+
+        /* --- NEW: WORK FILTER MOBILE FIX --- */
+        /* Position relatively so it sits between title and cards on mobile */
+        .work-filter {
+          position: relative !important;
+          top: auto !important;
+          right: auto !important;
+          margin: 0 auto 20px auto; /* Center align with bottom margin */
+          width: max-content;
+          z-index: 50;
+        }
+
+        /* Clients Grid Mobile */
+        .client-logo-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 3rem 1rem;
+        }
+        .clients-title {
+          font-size: 2rem;
+          margin-bottom: 3rem;
+        }
+
+        /* --- CLIENT REVIEWS LAYOUT FIX --- */
+        .testimonial-glass-card {
+          width: 90% !important;
+          padding: 2rem 1rem !important;
+          margin-bottom: 4rem !important;
+        }
+
+        .quote-text-area {
+          font-size: 1.1rem !important; /* Smaller font for mobile */
+          min-height: 120px; /* Fixed height to prevent jumping */
+        }
+
+        /* HORIZONTAL LAYOUT FOR AUTHOR INFO */
+        .author-info {
+          flex-direction: row !important; /* Force Row */
+          text-align: left !important; /* Align text left */
+          align-items: center !important;
+          justify-content: flex-start !important;
+          gap: 1rem !important;
+          padding: 10px 20px !important;
+          width: auto !important;
+          display: inline-flex !important;
+        }
+
+        .testimonial-author-img {
+          width: 50px !important;
+          height: 50px !important;
+          margin-bottom: 0 !important;
+          margin-right: 0 !important;
+        }
+
+        .testimonial-author-name {
+          font-size: 0.95rem !important;
+        }
+
+        .testimonial-author-company {
+          font-size: 0.75rem !important;
+        }
+
+        /* Move arrows a bit so they don't overlap content */
+        .slider-arrow.prev {
+          left: 0px !important;
+        }
+        .slider-arrow.next {
+          right: 0px !important;
+        }
+
+        /* Footer Mobile */
+        .address-cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-form .form-row {
+          flex-direction: column;
+          gap: 0;
+        }
+        .name-image {
+          width: 70vw;
+          max-width: 300px;
+        }
+        .hero-subtitle {
+          font-size: 0.7rem;
+          width: 100%;
+          white-space: normal;
+        }
+      }
+
+      /* --- RESPONSIVE NAVBAR (MOBILE) --- */
+      @media (max-width: 768px) {
+        .stack-wrapper {
+          width: 80vw;
+          height: 50vh;
+        }
+        .hero-subtitle {
+          position: absolute;
+          top: 65vh;
+          font-size: 0.9rem;
+        }
+        .navbar {
+          padding: 8px 20px;
+          width: 92%;
+          border-radius: 30px;
+          padding-top: 15px;
+        }
+
+        .nav-toggle {
+          display: block;
+          position: relative;
+          width: 30px;
+          height: 20px;
+          z-index: 150;
+          margin-top: -15px;
+        }
+
+        /* Hamburger Animation */
+        .nav-toggle-icon span {
+          position: absolute;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: white;
+          transition: all 0.3s ease;
+        }
+        .nav-toggle-icon span:nth-child(1) {
+          top: 0;
+        }
+        .nav-toggle-icon span:nth-child(2) {
+          top: 9px;
+        }
+        .nav-toggle-icon span:nth-child(3) {
+          top: 18px;
+        }
+
+        /* Animate to X when open */
+        body.nav-open .nav-toggle-icon span:nth-child(1) {
+          transform: rotate(45deg);
+          top: 9px;
+        }
+        body.nav-open .nav-toggle-icon span:nth-child(2) {
+          opacity: 0;
+        }
+        body.nav-open .nav-toggle-icon span:nth-child(3) {
+          transform: rotate(-45deg);
+          top: 9px;
+        }
+
+        /* Mobile Menu Dropdown */
+        .nav-links {
+          position: absolute;
+          top: 100%; /* Below the navbar */
+          left: 0;
+          width: 100%;
+          backdrop-filter: blur(20px);
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 10px; /* Reduced padding for compact look */
+          flex-direction: column;
+          align-items: center;
+          gap: 5px; /* Reduced gap */
+          margin-top: 10px;
+
+          /* Hidden State - Using max-height for smooth expansion */
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          transform-origin: top center;
+          transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.4s ease;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Open State */
+        body.nav-open .nav-links {
+          max-height: 250px; /* Adjust based on content */
+          opacity: 1;
+          padding: 20px 10px; /* Add padding back when open */
+        }
+
+        .nav-links li {
+          width: 100%;
+          text-align: center;
+          opacity: 0;
+          transform: translateY(-15px);
+          transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Staggered Reveal */
+        body.nav-open .nav-links li {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        body.nav-open .nav-links li:nth-child(1) {
+          transition-delay: 0.2s;
+        }
+        body.nav-open .nav-links li:nth-child(2) {
+          transition-delay: 0.3s;
+        }
+        body.nav-open .nav-links li:nth-child(3) {
+          transition-delay: 0.4s;
+        }
+        body.nav-open .nav-links li:nth-child(4) {
+          transition-delay: 0.5s;
+        }
+
+        .nav-links a {
+          display: block;
+          font-size: 5vw; /* Slightly smaller font */
+          padding: 10px;
+          width: 100%;
+          border-radius: 10px;
+        }
+        .nav-links a:hover {
+          background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links a.nav-contact-btn {
+          width: auto;
+          display: inline-block;
+          margin-top: 5px;
+          padding: 8px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="preloader">
+      <div class="loader-content">
+        <h1 class="count">0</h1>
+        <div class="loader-bar">
+          <div class="loader-progress"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="navbar">
+      <a href="#home" class="brand"
+        ><img src="Images/vatsal.png" alt="Vatsal Logo" class="brand-logo"
+      /></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#clients">Our Clients</a></li>
+        <!-- <li><a href="#contact" class="nav-contact-btn">Contact</a></li> -->
+      </ul>
+      <button class="nav-toggle">
+        <div class="nav-toggle-icon">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </nav>
+
+    <main id="home" class="hero">
+      <img
+        src="Images/Globe2.webp"
+        alt="Globe"
+        class="page1-globe"
+        onerror="this.src='https://placehold.co/1920x1080/0a0a0a/0a0a0a?text='"
+      />
+      <img
+        src="Images/vatsal.png"
+        alt="Vatsal"
+        class="name-image vatsal-logo"
+        onerror="this.src='https://placehold.co/600x150/FFFFFF/000000?text=VATSAL'"
+      />
+      <h2 class="hero-subtitle">A MULTIMEDIA & TECHNOLOGY COMPANY</h2>
+      <a class="scroll-down-btn gsap-reveal-hero" href="#about">Scroll Down</a>
+    </main>
+
+    <section id="about" class="page">
+      <div class="about-container">
+        <div class="about-text-left">
+          <div class="about-title-wrapper">
+            <div class="text-mask-container">
+              <h1 class="about-title text-reveal-item">About</h1>
+            </div>
+
+            <div class="text-mask-container">
+              <h1 class="about-title text-reveal-item">Vatsal Visuals</h1>
+            </div>
+          </div>
+
+          <div class="text-mask-container intro-wrapper">
+            <p class="intro text-reveal-item">
+              At Vatsal Visuals, we turn imagination into impact. Founded by
+              Vatsal Shah, our creative studio brings stories to life through
+              visual storytelling, animation, and cinematic production.
+            </p>
+          </div>
+
+          <div class="text-mask-container intro-wrapper">
+            <p class="intro text-reveal-item">
+              From VFX and video editing to 2D/3D animation, photography,
+              graphic design, and social media content creation, we craft
+              visuals that connect, engage, and inspire.
+            </p>
+          </div>
+
+          <div class="motto-card gsap-reveal">
+            <strong>Our Motto:</strong>
+            <div class="motto-quote">"Your Vision, Our Creation."</div>
+          </div>
+        </div>
+
+        <div class="about-character">
+          <img
+            src="Images/character5.1.webp"
+            alt="Filmmaker character"
+            class="center-character gsap-reveal"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/600x900/1a1a2e/9d4edd?text=Character'"
+          />
+        </div>
+
+        <div class="about-text-right">
+          <p class="pre-heading gsap-reveal">
+            We believe in the transformative power of design. What really
+            fascinated us about visual effects was its direct influence on
+            people.
+          </p>
+
+          <div
+            class="text-mask-container services-item-wrapper"
+            style="margin-top: 2rem"
+          >
+            <h4 class="about-pre-title text-reveal-item">OUR FOCUS</h4>
+          </div>
+
+          <div class="text-mask-container services-item-wrapper">
+            <h2 class="services-list-heading text-reveal-item">
+              VISUAL EFFECTS
+            </h2>
+          </div>
+          <div class="text-mask-container services-item-wrapper">
+            <h2 class="services-list-heading text-reveal-item">ANIMATION</h2>
+          </div>
+          <div class="text-mask-container services-item-wrapper">
+            <h2 class="services-list-heading text-reveal-item">
+              MOTION GRAPHICS
+            </h2>
+          </div>
+          <div class="text-mask-container services-item-wrapper">
+            <h2 class="services-list-heading text-reveal-item">
+              BRAND CREATION
+            </h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="page">
+      <div class="work-title-overlay">
+        <h2 class="gsap-reveal">Our <span>Work</span></h2>
+        <p class="muted gsap-reveal">Scroll to explore our films</p>
+      </div>
+
+      <div class="work-filter">
+        <button class="filter-toggle-btn" type="button">
+          Filter by Category <span class="icon">▾</span>
+        </button>
+        <div class="filter-menu">
+          <button type="button" data-category="all" class="active">All</button>
+          <button type="button" data-category="fmcg">FMCG</button>
+          <button type="button" data-category="production">Production</button>
+          <button type="button" data-category="religious">Religious</button>
+          <button type="button" data-category="brands">Brands</button>
+        </div>
+      </div>
+
+      <div class="work-horizontal-track" id="work-track">
+        <div class="work-spacer"></div>
+        <div class="film-card" data-category="production">
+          <img
+            src="Images/Poster/pravas.webp"
+            alt="Pravas"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=Pravas'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>Pravas</h3>
+            <div class="film-card-info-meta">
+              <span>Family Drama</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="production">
+          <img
+            src="Images/Poster/poster2.webp"
+            alt="Karma Wallet"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=Karma'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>કર્મ Wallet</h3>
+            <div class="film-card-info-meta">
+              <span>Drama-Thriller</span><span>•</span><span>2024</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="production">
+          <img
+            src="Images/Poster/poster3.1.webp"
+            alt="It's Just 20RS"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x600/1a1a2e/ffffff?text=20RS'"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>It's Just 20RS</h3>
+            <div class="film-card-info-meta">
+              <span>Social Drama</span><span>•</span><span>2024</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="fmcg">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+4"
+            alt="Project 4"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>Upcoming Project</h3>
+            <div class="film-card-info-meta">
+              <span>Mystery</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="fmcg">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+5"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="fmcg">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+6"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="religious">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+7"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="religious">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+8"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="religious">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+9"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="brands">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+10"
+            alt="Project 10"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="brands">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+11"
+            alt="Project 11"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="brands">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+12"
+            alt="Project 5"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="film-card" data-category="production">
+          <img
+            src="https://placehold.co/500x700/1a1a2e/e056fd?text=Project+13"
+            alt="Project 13"
+            loading="lazy"
+          />
+          <div class="film-card-overlay"></div>
+          <div class="film-card-info">
+            <h3>New Vision</h3>
+            <div class="film-card-info-meta">
+              <span>Sci-Fi</span><span>•</span><span>2025</span>
+            </div>
+            <div class="film-card-buttons">
+              <button class="btn-primary">Play</button
+              ><button class="btn-secondary">More Info</button>
+            </div>
+          </div>
+        </div>
+        <div class="work-spacer"></div>
+      </div>
+    </section>
+
+    <section id="clients" class="page">
+      <img
+        src="Images/ClientPageBg.avif"
+        alt=""
+        class="client-bg-image"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      />
+      <div class="clients-wrapper">
+        <h2 class="clients-title gsap-reveal">CLIENTS' SPEAK</h2>
+
+        <div class="testimonial-glass-card gsap-reveal">
+          <div class="testimonial-slider-container">
+            <button class="slider-arrow prev" id="slider-prev">&#10094;</button>
+            <div class="testimonial-slider">
+              <div
+                class="testimonial-slide active"
+                data-quote="A dependable partner. They tick all the right boxes... good quality, on time, competitive price."
+              >
+                <div class="quote-text-area"></div>
+                <div class="author-info">
+                  <img
+                    src="Images/Client1.webp"
+                    alt="Jay Pandaya"
+                    class="testimonial-author-img"
+                  />
+                  <div>
+                    <h4 class="testimonial-author-name">Jay Pandaya</h4>
+                    <p class="testimonial-author-company">
+                      Gujarati Actor & Producer | Scorewiin Productions
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="testimonial-slide"
+                data-quote="The creativity and technical skill are unmatched. They transformed our vision into a stunning reality."
+              >
+                <div class="quote-text-area"></div>
+                <div class="author-info">
+                  <img
+                    src="https://placehold.co/100x100/EEEEEE/000000?text=R"
+                    alt="Rohan"
+                    class="testimonial-author-img"
+                  />
+                  <div>
+                    <h4 class="testimonial-author-name">Rohan Gupta</h4>
+                    <p class="testimonial-author-company">
+                      Marketing Head - ZeeTV
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="testimonial-slide"
+                data-quote="Fast, reliable, and incredibly talented. The final product exceeded all our expectations."
+              >
+                <div class="quote-text-area"></div>
+                <div class="author-info">
+                  <img
+                    src="https://placehold.co/100x100/DDDDDD/000000?text=P"
+                    alt="Priya"
+                    class="testimonial-author-img"
+                  />
+                  <div>
+                    <h4 class="testimonial-author-name">Priya Sharma</h4>
+                    <p class="testimonial-author-company">Founder - Percept</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="slider-arrow next" id="slider-next">&#10095;</button>
+          </div>
+        </div>
+
+        <h2 class="clients-title gsap-reveal" style="margin-top: 4rem">
+          OUR CLIENTS
+        </h2>
+        <div class="client-logo-grid gsap-reveal">
+          <div class="logo-item">
+            <img
+              src="Images/Logos/01.webp"
+              alt="Client 1"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/02.webp"
+              alt="Client 2"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/03.webp"
+              alt="Client 3"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/04.webp"
+              alt="Client 4"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/05.webp"
+              alt="Client 5"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/06.webp"
+              alt="Client 6"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/07.webp"
+              alt="Client 7"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/08.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/09.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/10.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/10.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/11.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/12.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/13.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/14.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/15.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="Images/Logos/16.webp"
+              alt="Client 8"
+              onerror="this.src='https://placehold.co/100x50?text=Logo'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bts" class="page bts-section">
+      <div class="bts-inner">
+        <div class="bts-hero">
+          <p class="bts-tag gsap-reveal">BEHIND THE MAGIC</p>
+          <h2 class="bts-heading gsap-reveal">
+            From raw plate<br />to final frame.
+          </h2>
+          <p class="bts-copy gsap-reveal">
+            A quick look at how we turn imperfect plates into finished cinematic
+            visuals for films, brands and storytellers.
+          </p>
+
+          <div class="bts-hero-video-wrap gsap-reveal">
+            <video
+              class="bts-hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="Images/BTS/bts-poster.webp"
+            >
+              <!-- Isko client ke showreel se replace kar dena -->
+              <source
+                src="https://videos.pexels.com/video-files/3196499/3196499-hd_1920_1080_25fps.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <div class="bts-hero-overlay"></div>
+          </div>
+        </div>
+
+        <div class="bts-grid">
+          <article class="bts-item">
+            <div class="bts-image-wrap">
+              <img
+                src="Images/BTS/before-1.webp"
+                alt="Before VFX 1"
+                class="bts-before-img"
+                onerror="this.src='https://placehold.co/600x400/111827/9CA3AF?text=RAW+PLATE';"
+              />
+              <div class="bts-after-mask">
+                <img
+                  src="Images/BTS/after-1.webp"
+                  alt="After VFX 1"
+                  class="bts-after-img"
+                  onerror="this.src='https://placehold.co/600x400/111827/F9FAFB?text=FINAL+FRAME';"
+                />
+              </div>
+            </div>
+            <div class="bts-meta">
+              <p class="bts-label">Shot 01 · Narrative Film</p>
+              <p class="bts-caption">
+                Cleanup, sky replacement, CG extension and final color to blend
+                everything into one seamless frame.
+              </p>
+            </div>
+          </article>
+
+          <article class="bts-item">
+            <div class="bts-image-wrap">
+              <img
+                src="Images/BTS/before-2.webp"
+                alt="Before VFX 2"
+                class="bts-before-img"
+                onerror="this.src='https://placehold.co/600x400/111827/9CA3AF?text=RAW+PLATE';"
+              />
+              <div class="bts-after-mask">
+                <img
+                  src="Images/BTS/after-2.webp"
+                  alt="After VFX 2"
+                  class="bts-after-img"
+                  onerror="this.src='https://placehold.co/600x400/111827/F9FAFB?text=FINAL+FRAME';"
+                />
+              </div>
+            </div>
+            <div class="bts-meta">
+              <p class="bts-label">Shot 02 · Commercial</p>
+              <p class="bts-caption">
+                Product enhancement, motion graphics overlays and controlled
+                highlights for scroll-stopping FMCG visuals.
+              </p>
+            </div>
+          </article>
+
+          <article class="bts-item">
+            <div class="bts-image-wrap">
+              <img
+                src="Images/BTS/before-3.webp"
+                alt="Before VFX 3"
+                class="bts-before-img"
+                onerror="this.src='https://placehold.co/600x400/111827/9CA3AF?text=RAW+PLATE';"
+              />
+              <div class="bts-after-mask">
+                <img
+                  src="Images/BTS/after-3.webp"
+                  alt="After VFX 3"
+                  class="bts-after-img"
+                  onerror="this.src='https://placehold.co/600x400/111827/F9FAFB?text=FINAL+FRAME';"
+                />
+              </div>
+            </div>
+            <div class="bts-meta">
+              <p class="bts-label">Shot 03 · Social Film</p>
+              <p class="bts-caption">
+                Crowd removal, lighting match and atmospheric FX to make a small
+                set feel like a bigger world.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="bts-bottom">
+          <div class="bts-stats">
+            <div class="bts-stat">
+              <span class="bts-stat-number">+50</span>
+              <span class="bts-stat-label">Projects crafted</span>
+            </div>
+            <div class="bts-stat">
+              <span class="bts-stat-number">05</span>
+              <span class="bts-stat-label">Years in storytelling</span>
+            </div>
+            <div class="bts-stat">
+              <span class="bts-stat-number">08+</span>
+              <span class="bts-stat-label">Brands & producers</span>
+            </div>
+          </div>
+
+          <div class="bts-cta-block">
+            <p class="bts-cta-text">
+              Have a story that needs impossible visuals?
+            </p>
+            <a href="#clients" class="bts-cta-button">
+              VIEW CLIENT WORK
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+
+    <script>
+      // 1. REGISTER GSAP
+      gsap.registerPlugin(ScrollTrigger, Draggable);
+
+      // 2. INITIALIZE LENIS (Smooth Scroll)
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smooth: true,
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+
+      // 3. SLIDE UP REVEAL ANIMATION
+      const revealItems = document.querySelectorAll(".gsap-reveal");
+      revealItems.forEach((item) => {
+        gsap.to(item, {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: item, start: "top 85%" },
+        });
+      });
+
+      // 4. MAGNETIC BUTTONS (Only on desktop for performance/UX)
+      const buttons = document.querySelectorAll(
+        ".nav-contact-btn, .btn-primary, .btn-secondary, .slider-arrow"
+      );
+      buttons.forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, {
+            x: x * 0.3,
+            y: y * 0.3,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+        btn.addEventListener("mouseleave", () => {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "elastic.out(1, 0.3)",
+          });
+        });
+      });
+
+      // 5. INTRO ANIMATIONS
+      (function () {
+        gsap.from(".page1-globe", {
+          y: 100,
+          opacity: 0,
+          duration: 1.5,
+          ease: "power2.out",
+        });
+        gsap.from(".vatsal-logo", { opacity: 0, duration: 1.0, delay: 0.5 });
+      })();
+
+      // 6. NAVBAR SCROLL LOGIC
+      const navbar = document.querySelector(".navbar");
+      let lastScrollY = window.scrollY;
+      window.addEventListener(
+        "scroll",
+        () => {
+          const currentScrollY = window.scrollY;
+          if (currentScrollY > lastScrollY && currentScrollY > 100)
+            navbar.classList.add("navbar-hidden");
+          else navbar.classList.remove("navbar-hidden");
+          if (currentScrollY > 50) navbar.classList.add("scrolled");
+          else navbar.classList.remove("scrolled");
+          lastScrollY = currentScrollY;
+        },
+        { passive: true }
+      );
+
+      const navToggle = document.querySelector(".nav-toggle");
+      if (navToggle) {
+        navToggle.addEventListener("click", () =>
+          document.body.classList.toggle("nav-open")
+        );
+        document
+          .querySelectorAll(".nav-links a")
+          .forEach((l) =>
+            l.addEventListener("click", () =>
+              document.body.classList.remove("nav-open")
+            )
+          );
+      }
+
+      // 7. WORK SECTION - FILTER LOGIC
+      const filterToggleBtn = document.querySelector(".filter-toggle-btn");
+      const filterMenu = document.querySelector(".filter-menu");
+      const filterButtons = document.querySelectorAll(".filter-menu button");
+
+      // Toggle Dropdown
+      if (filterToggleBtn && filterMenu) {
+        filterToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          filterMenu.classList.toggle("open");
+        });
+
+        // Close when clicking outside
+        document.addEventListener("click", (e) => {
+          if (
+            !filterToggleBtn.contains(e.target) &&
+            !filterMenu.contains(e.target)
+          ) {
+            filterMenu.classList.remove("open");
+          }
+        });
+      }
+
+      // Filter Logic
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Active State
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const category = btn.getAttribute("data-category");
+          const cards = document.querySelectorAll(".film-card");
+
+          // Filter cards
+          cards.forEach((card) => {
+            if (
+              category === "all" ||
+              card.getAttribute("data-category") === category
+            ) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          // Close Menu
+          filterMenu.classList.remove("open");
+
+          // IMPORTANT: Refresh ScrollTrigger because track width changed
+          setTimeout(() => {
+            ScrollTrigger.refresh();
+          }, 100); // Small delay to ensure DOM updated
+        });
+      });
+
+      // 7b. WORK SECTION - HORIZONTAL SCROLL (DESKTOP ONLY)
+      // Used matchMedia to ensure this only runs on screens larger than 1024px
+      const workSection = document.querySelector("#work");
+      const workTrack = document.querySelector("#work-track");
+
+      if (workSection && workTrack) {
+        ScrollTrigger.matchMedia({
+          // Large screens (Desktop) - Enable Horizontal Scroll
+          "(min-width: 769px)": function () {
+            const filmCards = gsap.utils.toArray(".film-card");
+
+            // Function to calculate scroll width properly
+            function getScrollAmount() {
+              let trackWidth = workTrack.scrollWidth;
+              return -(trackWidth - window.innerWidth);
+            }
+
+            const scrollTween = gsap.to(workTrack, {
+              x: getScrollAmount,
+              ease: "none",
+              scrollTrigger: {
+                trigger: workSection,
+                pin: true,
+                scrub: 1,
+                // Recalculate on resize
+                end: () => `+=${workTrack.scrollWidth - window.innerWidth}`,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            filmCards.forEach((card) => {
+              gsap.fromTo(
+                card,
+                { opacity: 0.4, scale: 0.85 },
+                {
+                  opacity: 1,
+                  scale: 1,
+                  ease: "power1.inOut",
+                  scrollTrigger: {
+                    trigger: card,
+                    containerAnimation: scrollTween,
+                    start: "left right",
+                    end: "center center",
+                    scrub: true,
+                  },
+                }
+              );
+            });
+          },
+          // Small screens - CSS handles vertical layout, GSAP does nothing here
+          "(max-width: 768px)": function () {
+            // Kill any existing scrolltriggers if resizing from large to small
+            ScrollTrigger.getAll().forEach((st) => {
+              if (st.trigger === workSection) st.kill();
+            });
+          },
+        });
+      }
+
+      // 8. DOCK MAGNIFICATION
+      const dock = document.getElementById("dock");
+      if (dock) {
+        const dIcons = gsap.utils.toArray(".dock-icon");
+        const baseSz = 44,
+          maxSz = 72,
+          maxDist = 80;
+        dock.addEventListener("mousemove", (e) => {
+          // Only run on desktop for performance
+          if (window.innerWidth < 1024) return;
+
+          const rect = dock.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          dIcons.forEach((icon) => {
+            const iRect = icon.getBoundingClientRect();
+            const ix = iRect.left - rect.left + iRect.width / 2;
+            const dist = Math.abs(mx - ix);
+            const size =
+              dist < maxDist
+                ? baseSz + (maxSz - baseSz) * (1 - dist / maxDist)
+                : baseSz;
+            gsap.to(icon, {
+              width: size,
+              height: size,
+              duration: 0.2,
+              ease: "power2.out",
+            });
+          });
+        });
+        dock.addEventListener("mouseleave", () => {
+          gsap.to(dIcons, {
+            width: baseSz,
+            height: baseSz,
+            duration: 0.2,
+            ease: "power2.out",
+          });
+        });
+      }
+
+      // 9. TYPEWRITER SLIDER
+      (function () {
+        const slides = document.querySelectorAll(".testimonial-slide");
+        const nextBtn = document.getElementById("slider-next");
+        const prevBtn = document.getElementById("slider-prev");
+        let currentSlide = 0,
+          slideInterval,
+          typeWriterTimeout,
+          isTyping = false;
+
+        function typeWriter(text, element, speed = 30) {
+          let i = 0;
+          element.innerHTML = "";
+          isTyping = true;
+          function type() {
+            if (i < text.length) {
+              element.innerHTML += text.charAt(i);
+              i++;
+              typeWriterTimeout = setTimeout(type, speed);
+            } else isTyping = false;
+          }
+          type();
+        }
+        function showSlide(n) {
+          clearTimeout(typeWriterTimeout);
+          slides.forEach((s) => s.classList.remove("active"));
+          currentSlide = (n + slides.length) % slides.length;
+          const active = slides[currentSlide];
+          active.classList.add("active");
+          const txt = active.getAttribute("data-quote");
+          const area = active.querySelector(".quote-text-area");
+          if (txt && area) typeWriter(txt, area);
+        }
+        function startSlideShow() {
+          clearInterval(slideInterval);
+          // CHANGED TO 5000 (5 seconds)
+          slideInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+        }
+
+        if (nextBtn && prevBtn) {
+          nextBtn.addEventListener("click", () => {
+            showSlide(currentSlide + 1);
+            startSlideShow();
+          });
+          prevBtn.addEventListener("click", () => {
+            showSlide(currentSlide - 1);
+            startSlideShow();
+          });
+        }
+        showSlide(0);
+        startSlideShow();
+      })();
+
+      // Removing old scroll triggers to avoid conflicts
+      ScrollTrigger.getById("about-reveal")?.kill();
+
+      let aboutTl = gsap.timeline({
+        id: "about-reveal",
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 65%", // Thoda jaldi start hoga taki user wait na kare
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      aboutTl.from(".text-reveal-item", {
+        y: "100%", // Moves the text down by its full height
+        opacity: 0, // Slight fade to hide jagged edges
+        duration: 1.1, // Perfect speed (not too fast, not too slow)
+        stagger: 0.1, // 0.1s gap between Title -> Para 1 -> Para 2 -> Right Text
+        ease: "power3.out", // The "Butter Smooth" easing
+      });
+
+      // --- NEW PRELOADER LOGIC ---
+      function startPreloader() {
+        // 1. Disable Scrolling initially
+        document.body.style.overflow = "hidden";
+
+        // Ensure window is at top
+        window.scrollTo(0, 0);
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            // 2. Re-enable scrolling when done
+            document.body.style.overflow = "";
+            document.body.style.overflowX = "hidden"; // Keep x hidden as per your CSS
+
+            // 3. TRIGGER HERO ANIMATIONS HERE (Moved from your original code)
+          },
+        });
+
+        // Counter Animation object
+        const counter = { value: 0 };
+        const countElement = document.querySelector(".count");
+        const progressElement = document.querySelector(".loader-progress");
+
+        // A. Animate Numbers & Bar
+        tl.to(counter, {
+          value: 100,
+          duration: 2.5, // How long the load takes
+          ease: "power2.inOut",
+          onUpdate: function () {
+            countElement.textContent = Math.round(counter.value);
+            progressElement.style.width = Math.round(counter.value) + "%";
+          },
+        });
+
+        // B. Fade out the number
+        tl.to(".loader-content", {
+          y: -50,
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.in",
+        });
+
+        // C. The "Curtain" Reveal (Slides up)
+        tl.to(".preloader", {
+          yPercent: -100,
+          duration: 1.2,
+          ease: "power4.inOut", // The "Professional Soft" feel
+        });
+
+        // D. Remove preloader from DOM for performance
+        tl.set(".preloader", { display: "none" });
+      }
+
+      // Start the sequence
+      startPreloader();
+
+      // --- BUTTERY SMOOTH LOOP LOGIC (NO PAUSE) ---
+      function initStackCards() {
+        const stackWrapper = document.querySelector(".card-stack");
+
+        // 1. VISUAL UPDATE (Positions set karna)
+        function updateStackVisuals(animate = true, ignoreCard = null) {
+          const cards = Array.from(stackWrapper.children);
+          const total = cards.length;
+
+          cards.forEach((card, i) => {
+            if (card === ignoreCard) return; // Isko abhi mat chedo
+
+            const reverseIndex = total - 1 - i;
+            const scale = 1 - reverseIndex * 0.05;
+            const y = reverseIndex * 15;
+            const z = i;
+            const brightness = 1 - reverseIndex * 0.1;
+
+            gsap.to(card, {
+              y: y,
+              scale: scale,
+              zIndex: z,
+              filter: `brightness(${brightness})`,
+              duration: animate ? 0.4 : 0,
+              ease: "power2.out",
+            });
+          });
+        }
+
+        // 2. THE CONTINUOUS FLOW ANIMATION (No Pause Logic)
+        function loopCardAround(card, direction) {
+          // Current state record karo taaki glitch na ho
+          const startX = gsap.getProperty(card, "x");
+          const startRot = gsap.getProperty(card, "rotation");
+
+          // STEP A: ACCELERATE OUT (Bahar ki taraf speed badhao)
+          // Important: 'power1.in' use kiya hai taaki end me RUKE NAHI
+          gsap.to(card, {
+            x: direction * 280, // Thoda aur door
+            y: 30,
+            rotation: direction * 25,
+            scale: 0.9, // Hawa me hi chota hona shuru
+            duration: 0.25, // Fast execution
+            ease: "power1.in", // <--- MAGIC: Ye rukne nahi dega
+
+            onComplete: () => {
+              // STEP B: INSTANT SWAP (Mid-Air)
+              stackWrapper.prepend(card); // DOM me peeche bhejo
+              gsap.set(card, { zIndex: 0 }); // Z-index down
+
+              // Baaki cards ko adjust karo
+              updateStackVisuals(true, card);
+
+              // Calculate Target Position (Bottom of stack)
+              const endY = (stackWrapper.children.length - 1) * 15;
+              const endScale = 1 - (stackWrapper.children.length - 1) * 0.05;
+
+              // STEP C: DECELERATE IN (Bina ruke wapis lao)
+              // Hum 'fromTo' use karenge taaki momentum maintain rahe
+              gsap.fromTo(
+                card,
+                {
+                  x: direction * 280, // Jahan chhoda tha wahin se start
+                  y: 30,
+                  rotation: direction * 25,
+                  scale: 0.9,
+                },
+                {
+                  x: 0,
+                  y: endY,
+                  rotation: 0,
+                  scale: endScale,
+                  filter: "brightness(0.7)", // Darken effect
+                  duration: 0.4, // Smooth landing
+                  ease: "power2.out", // <--- Aaram se land karo
+                  onComplete: () => {
+                    makeTopCardDraggable(); // Animation khatam hone ke baad hi next drag
+                  },
+                }
+              );
+            },
+          });
+        }
+
+        // 3. DRAGGABLE SETUP
+        function makeTopCardDraggable() {
+          // Kill old instances
+          const old = Draggable.get(stackWrapper.children);
+          if (old) {
+            if (Array.isArray(old)) old.forEach((d) => d.kill());
+            else old.kill();
+          }
+
+          const topCard = stackWrapper.lastElementChild;
+
+          Draggable.create(topCard, {
+            type: "x,y",
+            edgeResistance: 0.65,
+            bounds: { minX: -600, maxX: 600, minY: -600, maxY: 600 },
+            zIndexBoost: false,
+
+            onDrag: function () {
+              // Subtle rotation while dragging
+              gsap.set(this.target, { rotation: this.x * 0.05 });
+            },
+
+            onDragEnd: function () {
+              const threshold = 60;
+
+              // Agar swipe kiya
+              if (Math.abs(this.x) > threshold) {
+                const dir = this.x > 0 ? 1 : -1;
+                loopCardAround(this.target, dir);
+              } else {
+                // Agar wapis chhod diya (Snap Back)
+                gsap.to(this.target, {
+                  x: 0,
+                  y: 0,
+                  rotation: 0,
+                  duration: 0.4,
+                  ease: "back.out(1.5)", // Thoda bounce effect snap pe
+                });
+              }
+            },
+          });
+        }
+
+        // START
+        updateStackVisuals(false);
+        makeTopCardDraggable();
+      }
+
+      window.addEventListener("load", initStackCards);
+
+      // =========================================
+      // 1. CRAZY VIDEO REVEAL LOGIC (LEFT SIDE)
+      // =========================================
+      function initCrazyReveal() {
+        const container = document.querySelector(".left-col");
+        const cursor = document.querySelector(".hover-video-cursor");
+        const video = document.getElementById("cursor-video");
+        const items = document.querySelectorAll(".kinetic-item");
+
+        // High Performance Mouse Follower
+        // quickTo is much faster than standard gsap.to for mouse movement
+        const xTo = gsap.quickTo(cursor, "x", {
+          duration: 0.2,
+          ease: "power3",
+        });
+        const yTo = gsap.quickTo(cursor, "y", {
+          duration: 0.2,
+          ease: "power3",
+        });
+
+        // Physics Variables for Rotation
+        let currentX = 0;
+        let rotationTo = gsap.quickTo(cursor, "rotation", {
+          duration: 0.5,
+          ease: "power3",
+        });
+
+        // 1. Mouse Move Logic
+        container.addEventListener("mousemove", (e) => {
+          // Calculate cursor position relative to viewport
+          const x = e.clientX;
+          const y = e.clientY;
+
+          // Move Video
+          xTo(x);
+          yTo(y);
+
+          // Calculate Velocity for Rotation (Swing Effect)
+          const velocity = x - currentX;
+          currentX = x;
+          // Limit rotation between -20 and 20 degrees
+          const rot = Math.max(-15, Math.min(15, velocity * 0.5));
+          rotationTo(rot);
+        });
+
+        // 2. Hover Logic
+        items.forEach((item) => {
+          item.addEventListener("mouseenter", () => {
+            const src = item.getAttribute("data-src");
+
+            // Change Video Source if different
+            if (video.src !== src) {
+              video.src = src;
+              video.load();
+              video.play().catch(() => {});
+            }
+
+            // Reveal Video with Pop effect
+            gsap.to(cursor, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.3,
+              ease: "back.out(1.5)",
+            });
+          });
+
+          item.addEventListener("mouseleave", () => {
+            // Hide Video
+            gsap.to(cursor, {
+              opacity: 0,
+              scale: 0.5,
+              duration: 0.3,
+              ease: "power2.in",
+            });
+
+            video.pause();
+          });
+        });
+      }
+
+      // =========================================
+      // 2. STACK CARDS LOGIC (RIGHT SIDE)
+      // =========================================
+      function initStackCards() {
+        const stackWrapper = document.querySelector(".card-stack");
+        if (!stackWrapper) return;
+
+        function updateStackVisuals(animate = true, ignoreCard = null) {
+          const cards = Array.from(stackWrapper.children);
+          const total = cards.length;
+
+          cards.forEach((card, i) => {
+            if (card === ignoreCard) return;
+            const reverseIndex = total - 1 - i;
+            const scale = 1 - reverseIndex * 0.05;
+            const y = reverseIndex * 15;
+            const z = i;
+            const brightness = 1 - reverseIndex * 0.1;
+
+            gsap.to(card, {
+              y: y,
+              scale: scale,
+              zIndex: z,
+              filter: `brightness(${brightness})`,
+              duration: animate ? 0.4 : 0,
+              ease: "power2.out",
+            });
+          });
+        }
+
+        function loopCardAround(card, direction) {
+          gsap.to(card, {
+            x: direction * 300,
+            y: 50,
+            rotation: direction * 30,
+            scale: 0.9,
+            duration: 0.3,
+            ease: "power1.in",
+            onComplete: () => {
+              stackWrapper.prepend(card);
+              gsap.set(card, { zIndex: 0 });
+              updateStackVisuals(true, card);
+              const endY = (stackWrapper.children.length - 1) * 15;
+              const endScale = 1 - (stackWrapper.children.length - 1) * 0.05;
+
+              gsap.fromTo(
+                card,
+                {
+                  x: direction * 300,
+                  y: 50,
+                  rotation: direction * 30,
+                  scale: 0.9,
+                },
+                {
+                  x: 0,
+                  y: endY,
+                  rotation: 0,
+                  scale: endScale,
+                  filter: "brightness(0.7)",
+                  duration: 0.5,
+                  ease: "power2.out",
+                  onComplete: () => makeTopCardDraggable(),
+                }
+              );
+            },
+          });
+        }
+
+        function makeTopCardDraggable() {
+          const old = Draggable.get(stackWrapper.children);
+          if (old) {
+            if (Array.isArray(old)) old.forEach((d) => d.kill());
+            else old.kill();
+          }
+          const topCard = stackWrapper.lastElementChild;
+          Draggable.create(topCard, {
+            type: "x,y",
+            edgeResistance: 0.65,
+            bounds: { minX: -600, maxX: 600, minY: -600, maxY: 600 },
+            zIndexBoost: false,
+            onDrag: function () {
+              gsap.set(this.target, { rotation: this.x * 0.05 });
+            },
+            onDragEnd: function () {
+              if (Math.abs(this.x) > 60) {
+                loopCardAround(this.target, this.x > 0 ? 1 : -1);
+              } else {
+                gsap.to(this.target, {
+                  x: 0,
+                  y: 0,
+                  rotation: 0,
+                  duration: 0.4,
+                  ease: "back.out(1.5)",
+                });
+              }
+            },
+          });
+        }
+
+        updateStackVisuals(false);
+        makeTopCardDraggable();
+      }
+
+      // --- START ---
+      window.addEventListener("load", () => {
+        initCrazyReveal();
+        initStackCards();
+      });
+    </script>
+  </body>
+</html>

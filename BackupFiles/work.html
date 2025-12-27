@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>VATSAL — Selected Works</title>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --foreground: #ffffff;
+        --accent: 217, 70, 239; /* #d946ef */
+        --bg-color: #05020a;
+        --muted: #94a3b8;
+        --font-heading: 'Oswald', sans-serif;
+        --font-body: 'Manrope', sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--foreground);
+        font-family: var(--font-body);
+        margin: 0; padding: 0;
+        width: 100%; overflow-x: hidden;
+      }
+
+      .page-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: var(--bg-color); z-index: 9999;
+        transform-origin: bottom; pointer-events: none;
+      }
+
+      /* --- NAVBAR --- */
+      .navbar {
+        position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+        width: 90%; max-width: 900px; z-index: 100;
+        background: rgba(20, 20, 25, 0.6); backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50px;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 30px; transition: 0.4s;
+      }
+      .brand img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+      .nav-links { display: flex; gap: 30px; }
+      .nav-links a { color: #aaa; text-decoration: none; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; }
+      .nav-links a:hover, .nav-links a.active { color: white; }
+
+      /* --- LEFT SIDEBAR (CATEGORY HOVER) --- */
+      .sidebar-left {
+        position: fixed; top: 50%; left: 0; transform: translateY(-50%);
+        z-index: 50; display: flex; align-items: center;
+        transition: 0.3s;
+      }
+
+      /* The Trigger Button (Vertical CATEGORY) */
+      .filter-trigger {
+        writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+        background: black; padding: 2rem 1rem; border: 1px solid rgba(255,255,255,0.1);
+        border-left: none; border-radius: 0 8px 8px 0;
+        font-family: var(--font-heading); letter-spacing: 2px; font-size: 0.8rem;
+        cursor: pointer; transition: 0.3s; color: #888; text-transform: uppercase;
+        font-weight: 700;
+      }
+      .sidebar-left:hover .filter-trigger { color: rgb(var(--accent)); border-color: rgb(var(--accent)); }
+
+      /* The Hidden Menu (Appears on Hover) */
+      .filter-menu {
+        position: absolute; left: 100%; top: 50%; transform: translateY(-50%) translateX(-20px);
+        background: rgba(10, 5, 15, 0.95); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+        padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 0.8rem;
+        opacity: 0; pointer-events: none; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        width: max-content; margin-left: 10px;
+      }
+      
+      /* Hover Logic */
+      .sidebar-left:hover .filter-menu {
+        opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0);
+      }
+
+      .filter-header { font-size: 0.7rem; color: #666; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 2px; }
+      .filter-item {
+        font-family: var(--font-heading); font-size: 1rem; color: #aaa;
+        cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s;
+      }
+      .filter-item:hover { color: white; transform: translateX(5px); }
+      .filter-item.selected { color: rgb(var(--accent)); }
+
+
+      /* --- RIGHT SIDEBAR (DOTS + NUMBER) --- */
+      .sidebar-right {
+        position: fixed; top: 50%; right: 2rem; transform: translateY(-50%);
+        z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+      }
+      
+      .dots-container { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+      .dot { width: 4px; height: 4px; background: #444; border-radius: 50%; transition: 0.3s; }
+      .dot.active { height: 20px; background: rgb(var(--accent)); border-radius: 10px; }
+
+      /* Vertical Counter */
+      .page-counter {
+        writing-mode: vertical-rl; text-orientation: mixed; 
+        font-family: monospace; font-size: 0.85rem; letter-spacing: 2px;
+        color: #666; margin-top: 1rem;
+      }
+      #current-num { color: white; font-weight: bold; }
+
+
+      /* --- HERO & PROJECTS --- */
+      .work-hero {
+        height: 100vh; width: 100%; position: fixed; top: 0; left: 0; z-index: 0;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+      }
+      .hero-label { color: rgb(var(--accent)); font-size: 0.9rem; letter-spacing: 0.3em; font-weight: 700; margin-bottom: 1rem; }
+      .hero-big-text {
+        font-family: var(--font-heading); font-size: clamp(5rem, 18vw, 15rem);
+        font-weight: 700; color: white; line-height: 0.8; text-transform: uppercase;
+      }
+
+      .projects-wrapper { position: relative; z-index: 10; margin-top: 100vh; background: var(--bg-color); }
+      .project-section {
+        height: 100vh; width: 100%; position: relative;
+        display: flex; align-items: center; overflow: hidden;
+        border-top: 1px solid rgba(255,255,255,0.05);
+      }
+
+      .p-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+      .p-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.2; transition: transform 1s; }
+      .p-overlay { position: absolute; inset: 0; background: radial-gradient(circle at center, transparent 0%, #05020a 90%); z-index: 0; }
+
+      .p-content {
+        width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 5%;
+        display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem;
+        position: relative; z-index: 2; align-items: center;
+      }
+
+      .p-num { font-family: var(--font-heading); font-size: 8rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.1); opacity: 0; transform: translateY(50px); }
+      .p-meta { display: flex; gap: 15px; margin: 1rem 0; color: rgb(var(--accent)); font-family: monospace; text-transform: uppercase; font-size: 0.9rem; opacity: 0; transform: translateY(30px); }
+      .p-title { font-family: var(--font-heading); font-size: 4rem; line-height: 1; margin-bottom: 2rem; text-transform: uppercase; opacity: 0; transform: translateY(40px); }
+      .p-btns { display: flex; gap: 1.5rem; opacity: 0; transform: translateY(20px); }
+      
+      .btn-primary {
+        padding: 1rem 2.5rem; background: rgb(var(--accent)); color: white;
+        font-weight: 700; border-radius: 50px; text-transform: uppercase; font-size: 0.85rem;
+        display: flex; align-items: center; gap: 10px; transition: 0.3s;
+      }
+      .btn-primary:hover { background: white; color: black; }
+
+      .p-preview {
+        position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.1); transform: translateX(100px); opacity: 0; 
+        box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+      }
+      .p-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+      /* CTA */
+      .cta-sec {
+        height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+        text-align: center; background: var(--bg-color); border-top: 1px solid rgba(255,255,255,0.05);
+      }
+      .cta-title { font-family: var(--font-heading); font-size: clamp(4rem, 10vw, 8rem); margin-bottom: 2rem; font-weight: 700; color: white; }
+      .cta-btn {
+        padding: 1.2rem 3.5rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 50px;
+        color: white; text-decoration: none; transition: 0.3s; font-weight: 700; letter-spacing: 2px;
+      }
+      .cta-btn:hover { background: white; color: black; }
+
+      /* FOOTER */
+      .footer { padding: 0 0 2rem 0; background: var(--bg-color); overflow: hidden; position: relative; z-index: 20; }
+      .footer-marquee-container {
+        padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 4rem; overflow: hidden; white-space: nowrap;
+      }
+      .marquee-content {
+        display: inline-block; font-family: var(--font-heading); font-size: clamp(4rem, 8vw, 7rem);
+        color: rgba(255,255,255,0.1); text-transform: uppercase; font-weight: 800;
+      }
+      .footer-dot { color: rgb(var(--accent)); margin: 0 2rem; display: inline-block; transform: translateY(-10px); }
+      
+      .footer-grid {
+        max-width: 1400px; margin: 0 auto; padding: 0 2rem 4rem;
+        display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+      }
+      .f-brand h2 { font-family: var(--font-heading); font-size: 3rem; margin-bottom: 1rem; color: white; }
+      .f-desc { color: #888; line-height: 1.6; max-width: 400px; font-size: 1rem; }
+      .f-col h4 { color: white; margin-bottom: 1.5rem; font-weight: bold; font-family: var(--font-heading); letter-spacing: 1px; }
+      .f-links a { display: block; color: #888; text-decoration: none; margin-bottom: 1rem; transition: 0.3s; }
+      .f-links a:hover { color: white; }
+      .f-bottom {
+        max-width: 1400px; margin: 0 auto; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+        display: flex; justify-content: space-between; color: #666; font-size: 0.9rem;
+      }
+
+      @media(max-width: 1024px) {
+        .p-content { grid-template-columns: 1fr; text-align: center; }
+        .p-preview { display: none; }
+        .sidebar-left, .sidebar-right { display: none; }
+        .hero-big-text { font-size: 5rem; }
+        .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+        .f-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="page-overlay"></div>
+
+    <nav class="navbar">
+      <a href="index.html" class="brand link-trans"><img src="Images/vatsal.png" alt="VATSAL"></a>
+      <ul class="nav-links hidden md:flex">
+        <li><a href="index.html" class="link-trans">Home</a></li>
+        <li><a href="#" class="active">Work</a></li>
+        <li><a href="index.html#about" class="link-trans">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-left">
+      <div class="filter-trigger">CATEGORY</div>
+      
+      <div class="filter-menu">
+        <div class="filter-header">FILTER BY GENRE</div>
+        <div class="filter-item selected">ALL</div>
+        <div class="filter-item">HORROR</div>
+        <div class="filter-item">COMEDY</div>
+        <div class="filter-item">SCI-FI</div>
+        <div class="filter-item">ACTION</div>
+        <div class="filter-item">DRAMA</div>
+        <div class="filter-item">FANTASY</div>
+      </div>
+    </div>
+
+    <div class="sidebar-right">
+      <div class="dots-container">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <div class="page-counter">
+        <span id="current-num">01</span> / 04
+      </div>
+    </div>
+
+    <section class="work-hero">
+      <p class="hero-label">Selected Works</p>
+      <h1 class="hero-big-text">PORTFOLIO</h1>
+      <div class="absolute bottom-10 animate-bounce">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="white" stroke-width="2" fill="none"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+      </div>
+    </section>
+
+    <div class="projects-wrapper">
+      
+      <div class="project-section" id="p1">
+        <div class="p-bg"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=1920" alt="BG"></div>
+        <div class="p-overlay"></div>
+        <div class="p-content">
+          <div class="p-details">
+            <div class="p-num">01</div>
+            <div class="p-meta">VFX • 2024 • HORROR</div>
+            <h2 class="p-title">DARK HORIZON</h2>
+            <div class="p-btns"><button class="btn-primary">▶ Watch Showreel</button><button class="px-6 py-4 border border-white/20 rounded-full text-sm font-bold hover:bg-white hover:text-black transition">View Case Study</button></div>
+          </div>
+          <div class="p-preview"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=800" alt="Preview"></div>
+        </div>
+      </div>
+
+      <div class="project-section" id="p2">
+        <div class="p-bg"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920" alt="BG"></div>
+        <div class="p-overlay"></div>
+        <div class="p-content">
+          <div class="p-details">
+            <div class="p-num">02</div>
+            <div class="p-meta">EDITING • 2024 • COMEDY</div>
+            <h2 class="p-title">SUMMER VIBES</h2>
+            <div class="p-btns"><button class="btn-primary">▶ Watch Showreel</button><button class="px-6 py-4 border border-white/20 rounded-full text-sm font-bold hover:bg-white hover:text-black transition">View Case Study</button></div>
+          </div>
+          <div class="p-preview"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=800" alt="Preview"></div>
+        </div>
+      </div>
+
+      <div class="project-section" id="p3">
+        <div class="p-bg"><img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=1920" alt="BG"></div>
+        <div class="p-overlay"></div>
+        <div class="p-content">
+          <div class="p-details">
+            <div class="p-num">03</div>
+            <div class="p-meta">MOTION • 2024 • SCI-FI</div>
+            <h2 class="p-title">NEON DREAMS</h2>
+            <div class="p-btns"><button class="btn-primary">▶ Watch Showreel</button><button class="px-6 py-4 border border-white/20 rounded-full text-sm font-bold hover:bg-white hover:text-black transition">View Case Study</button></div>
+          </div>
+          <div class="p-preview"><img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=800" alt="Preview"></div>
+        </div>
+      </div>
+
+      <div class="project-section" id="p4">
+        <div class="p-bg"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920" alt="BG"></div>
+        <div class="p-overlay"></div>
+        <div class="p-content">
+          <div class="p-details">
+            <div class="p-num">04</div>
+            <div class="p-meta">VFX • 2023 • ACTION</div>
+            <h2 class="p-title">INFERNO</h2>
+            <div class="p-btns"><button class="btn-primary">▶ Watch Showreel</button><button class="px-6 py-4 border border-white/20 rounded-full text-sm font-bold hover:bg-white hover:text-black transition">View Case Study</button></div>
+          </div>
+          <div class="p-preview"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" alt="Preview"></div>
+        </div>
+      </div>
+
+      <section class="cta-sec">
+        <h2 class="cta-title">LET'S <span style="color: rgb(var(--accent))">CREATE</span></h2>
+        <p style="color: var(--muted); max-width: 500px; margin-bottom: 3rem; font-size: 1.1rem;">Ready to bring your vision to life? Let's collaborate.</p>
+        <a href="mailto:hello@vatsal.com" class="cta-btn">GET IN TOUCH</a>
+      </section>
+
+      <footer class="footer" id="contact">
+        <div class="footer-marquee-container">
+          <div class="marquee-content" id="footer-marquee">LET'S CREATE SOMETHING AMAZING <span class="footer-dot">•</span>&nbsp;</div>
+        </div>
+        <div class="footer-grid">
+          <div class="f-brand">
+            <h2>VATSAL</h2>
+            <p class="f-desc">Crafting immersive visual stories through high-end VFX and creative direction.</p>
+          </div>
+          <div class="f-col">
+            <h4>NAVIGATION</h4>
+            <div class="f-links"><a href="index.html">Home</a><a href="#">Work</a><a href="index.html#services">Services</a><a href="index.html#about">About</a></div>
+          </div>
+          <div class="f-col">
+            <h4>CONNECT</h4>
+            <div class="f-links"><a href="mailto:hello@vatsal.com" style="color: rgb(var(--accent))">hello@vatsal.com</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Vimeo</a></div>
+          </div>
+        </div>
+        <div class="f-bottom"><span>© 2025 VATSAL VISUALS.</span><span>Designed with Passion.</span></div>
+      </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      const lenis = new Lenis();
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+
+      // Intro
+      window.onload = () => {
+        gsap.to(".page-overlay", { height: 0, duration: 1, ease: "power4.inOut" });
+      }
+
+      // Hero Scroll
+      gsap.to(".work-hero", {
+        scale: 0.8, opacity: 0, y: -100, ease: "power2.out",
+        scrollTrigger: { trigger: ".projects-wrapper", start: "top bottom", end: "top center", scrub: 1 }
+      });
+
+      // Projects
+      const sections = document.querySelectorAll(".project-section");
+      const dots = document.querySelectorAll(".dot");
+      const numEl = document.getElementById("current-num");
+
+      sections.forEach((section, i) => {
+        const title = section.querySelector(".p-title");
+        const num = section.querySelector(".p-num");
+        const meta = section.querySelector(".p-meta");
+        const btns = section.querySelector(".p-btns");
+        const preview = section.querySelector(".p-preview");
+
+        const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 60%", toggleActions: "play none none reverse" }});
+        tl.to(num, { opacity: 0.3, y: 0, duration: 0.8 })
+          .to(meta, { opacity: 1, y: 0, duration: 0.6 }, "-=0.6")
+          .to(title, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.5")
+          .to(btns, { opacity: 1, y: 0, duration: 0.6 }, "-=0.4")
+          .to(preview, { opacity: 1, x: 0, duration: 1, ease: "power3.out" }, "-=0.8");
+
+        ScrollTrigger.create({
+          trigger: section, start: "top center", end: "bottom center",
+          onEnter: () => updateUI(i), onEnterBack: () => updateUI(i)
+        });
+      });
+
+      function updateUI(index) {
+        // Update Dots
+        dots.forEach(d => d.classList.remove("active"));
+        if(dots[index]) dots[index].classList.add("active");
+        // Update Number
+        numEl.innerText = `0${index + 1}`;
+      }
+
+      // Footer Marquee
+      const marquee = document.querySelector("#footer-marquee");
+      if(marquee) {
+        marquee.innerHTML += marquee.innerHTML;
+        gsap.to(marquee, { xPercent: -50, repeat: -1, duration: 25, ease: "linear" });
+      }
+
+      // Page Transition
+      document.querySelectorAll(".link-trans").forEach(link => {
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          const href = link.getAttribute("href");
+          gsap.to(".page-overlay", { height: "100%", duration: 0.8, ease: "power4.inOut", onComplete: () => window.location.href = href });
+        });
+      });
+    </script>
+  </body>
+</html>
